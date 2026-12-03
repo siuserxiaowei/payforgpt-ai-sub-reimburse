@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 订阅成本与国内报销助手 — PayForGPT</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="topbar">
+      <div class="brand">
+        <img src="icons/icon-48.png" alt="PayForGPT" class="brand-icon" width="32" height="32">
+        <div class="brand-text">
+          <h1 id="app-title" class="brand-title">AI 成本与报销助手</h1>
+          <p id="app-subtitle" class="brand-sub">纯本地零上传 · PayForGPT 工具</p>
+        </div>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn active" data-lang="zh-CN">简体</button>
+        <button type="button" class="lang-btn" data-lang="zh-TW">繁體</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+      </div>
+    </header>
+
+    <!-- 3-Tab Navigation -->
+    <nav class="tabs" role="tablist" aria-label="Main Tabs">
+      <button type="button" class="tab-btn active" role="tab" id="tab-btn-calc" aria-selected="true" aria-controls="panel-calc" data-tab="calc">
+        <span class="tab-main" data-i18n="tabCalcMain">回本计算</span>
+        <span class="tab-sub" data-i18n="tabCalcSub">API vs 订阅</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-btn-reimburse" aria-selected="false" aria-controls="panel-reimburse" data-tab="reimburse">
+        <span class="tab-main" data-i18n="tabReimburseMain">报销与开票</span>
+        <span class="tab-sub" data-i18n="tabReimburseSub">普票/6%专票</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-btn-crossborder" aria-selected="false" aria-controls="panel-crossborder" data-tab="crossborder">
+        <span class="tab-main" data-i18n="tabCrossMain">港澳与核对</span>
+        <span class="tab-sub" data-i18n="tabCrossSub">跨境/避坑</span>
+      </button>
+    </nav>
+
+    <!-- Main Scrollable Content -->
+    <main class="content">
+      <!-- ================= TAB 1: API vs Subscription ================= -->
+      <section id="panel-calc" class="panel active" role="tabpanel" aria-labelledby="tab-btn-calc">
+        <div class="card">
+          <div class="section-head">
+            <span class="section-label" data-i18n="modelFamilyLabel">模型家族与参考 API 费率</span>
+            <span id="rate-pill" class="rate-pill">$2.50 / $10.00 per 1M</span>
+          </div>
+          <div class="segmented-3" id="family-selector">
+            <button type="button" class="seg-btn active" data-family="openai">OpenAI</button>
+            <button type="button" class="seg-btn" data-family="anthropic">Claude</button>
+            <button type="button" class="seg-btn" data-family="google">Gemini</button>
+          </div>
+
+          <!-- Daily Requests Slider -->
+          <div class="control-block">
+            <div class="control-row">
+              <label for="daily-requests" class="ctrl-label" data-i18n="dailyRequestsLabel">每日请求次数</label>
+              <span class="ctrl-val"><strong id="daily-requests-val">35</strong> <span data-i18n="unitPerDay">次/天</span></span>
+            </div>
+            <input type="range" id="daily-requests" min="5" max="300" step="5" value="35">
+            <div class="range-marks"><span>5</span><span>75</span><span>150</span><span>225</span><span>300</span></div>
+          </div>
+
+          <!-- Avg Input & Output Tokens -->
+          <div class="preset-grid">
+            <div class="control-block compact">
+              <span class="ctrl-label" data-i18n="inputTokensLabel">单次输入 Token</span>
+              <div class="chip-row" id="input-token-chips">
+                <button type="button" class="chip" data-tokens="1500">1.5k</button>
+                <button type="button" class="chip active" data-tokens="6000">6k</button>
+                <button type="button" class="chip" data-tokens="18000">18k</button>
+              </div>
+            </div>
+            <div class="control-block compact">
+              <span class="ctrl-label" data-i18n="outputTokensLabel">单次输出 Token</span>
+              <div class="chip-row" id="output-token-chips">
+                <button type="button" class="chip" data-tokens="500">500</button>
+                <button type="button" class="chip active" data-tokens="1500">1.5k</button>
+                <button type="button" class="chip" data-tokens="4000">4k</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cache Hit Rate Slider -->
+          <div class="control-block">
+            <div class="control-row">
+              <label for="cache-hit" class="ctrl-label" data-i18n="cacheHitLabel">Prompt 缓存命中率</label>
+              <span class="ctrl-val"><strong id="cache-hit-val">0%</strong> <span class="muted-xs" data-i18n="cacheDiscountHint">(命中 1 折)</span></span>
+            </div>
+            <input type="range" id="cache-hit" min="0" max="70" step="5" value="0">
+          </div>
+
+          <!-- Working Days & FX Rate -->
+          <div class="inline-inputs">
+            <label class="mini-field">
+              <span data-i18n="workingDaysLabel">每月工作天数</span>
+              <input type="number" id="working-days" min="1" max="31" value="22">
+            </label>
+            <label class="mini-field">
+              <span data-i18n="fxRateLabel">参考汇率 USD/CNY</span>
+              <input type="number" id="fx-rate" min="5.0" max="10.0" step="0.05" value="7.25">
+            </label>
+          </div>
+        </div>
+
+        <!-- Verdict & Cost Comparison Bars -->
+        <div class="card verdict-card">
+          <div class="verdict-top">
+            <div>
+              <div class="verdict-kicker" data-i18n="apiEstimateKicker">API 月度估算</div>
+              <div class="verdict-money">
+                <span id="api-monthly-rmb">¥167</span>
+                <span id="api-monthly-usd" class="money-sub">$23.1 / 月</span>
+              </div>
+            </div>
+            <span id="verdict-badge" class="badge badge-emerald">包月更划算</span>
+          </div>
+          <p id="verdict-summary" class="verdict-summary"></p>
+
+          <div id="cost-bars" class="cost-bars"></div>
+
+          <div id="calc-disclosure" class="micro-disclosure"></div>
+
+          <div class="action-row">
+            <button type="button" id="btn-export-png" class="btn btn-primary" data-i18n="exportPngBtn">导出分享卡 (PNG)</button>
+            <button type="button" id="btn-copy-calc" class="btn btn-secondary" data-i18n="copyCalcBtn">复制测算摘要</button>
+          </div>
+          <div id="calc-toast" class="toast" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 2: China VAT & OA Reimbursement ================= -->
+      <section id="panel-reimburse" class="panel" role="tabpanel" aria-labelledby="tab-btn-reimburse">
+        <div class="privacy-banner">
+          <span class="privacy-dot" aria-hidden="true"></span>
+          <span data-i18n="privacyBanner">本地隐私保护：公司抬头仅暂存于当前内存用于生成说明单，绝不写入存储或上传服务器。</span>
+        </div>
+
+        <div class="card">
+          <!-- Scenario -->
+          <div class="control-block compact">
+            <span class="ctrl-label" data-i18n="scenarioLabel">1. 报销场景</span>
+            <div class="segmented-2" id="scenario-selector">
+              <button type="button" class="seg-btn active" data-scenario="personal-1-4" data-i18n="scenarioPersonal">个人垫付 (1–4 席)</button>
+              <button type="button" class="seg-btn" data-scenario="enterprise-5-plus" data-i18n="scenarioEnterprise">企业集采 (5 席+)</button>
+            </div>
+          </div>
+
+          <!-- Plan + Seats + Months -->
+          <div class="form-grid-3">
+            <label class="field col-span-2">
+              <span data-i18n="planTierLabel">2. 计划档位</span>
+              <select id="reimburse-plan">
+                <option value="plus">ChatGPT Plus ($20)</option>
+                <option value="5x">ChatGPT 5x ($100)</option>
+                <option value="20x">ChatGPT 20x ($200 · 5席专票¥1,520)</option>
+                <option value="gemini-pro">Gemini Pro (iOS 土区·质保)</option>
+                <option value="gemini-ultra-5x">Google AI Ultra 5x (iOS 土区)</option>
+                <option value="gemini-ultra-20x">Google AI Ultra 20x (iOS 土区)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span data-i18n="seatsLabel">席位</span>
+              <input type="number" id="reimburse-seats" min="1" max="500" value="1">
+            </label>
+          </div>
+
+          <div class="form-grid-3">
+            <label class="field col-span-2">
+              <span data-i18n="invoiceTypeLabel">3. 财务票据要求</span>
+              <select id="reimburse-invoice-type">
+                <option value="ordinary-vat">国内数电普票（1–4 席 0 税点加价）</option>
+                <option value="special-vat-6">6% 增值税专票（一般纳税人抵扣）</option>
+                <option value="unsure-pdf-risk">不清楚（对比海外英文 PDF 退单风险）</option>
+              </select>
+            </label>
+            <label class="field">
+              <span data-i18n="monthsLabel">月数</span>
+              <input type="number" id="reimburse-months" min="1" max="12" value="1">
+            </label>
+          </div>
+
+          <!-- Optional Memory-Only Fields -->
+          <div class="form-grid-2">
+            <label class="field">
+              <span data-i18n="companyTitleLabel">公司抬头（选填·仅内存）</span>
+              <input type="text" id="company-title" placeholder="例：某某科技有限公司" autocomplete="off">
+            </label>
+            <label class="field">
+              <span data-i18n="purposeLabel">采购用途（选填）</span>
+              <input type="text" id="dept-purpose" placeholder="研发代码辅助与技术检索" autocomplete="off">
+            </label>
+          </div>
+        </div>
+
+        <!-- 6% VAT Input Credit & Tax Summary Card -->
+        <div class="card vat-card">
+          <div class="vat-head">
+            <span class="section-label" data-i18n="vatCardTitle">税点规则与 6% 专票抵扣实算</span>
+            <span id="vat-mode-badge" class="badge badge-emerald">普票 0 加点</span>
+          </div>
+          <p id="vat-rule-text" class="rule-text"></p>
+          <div id="gemini-warning" class="amber-box hidden"></div>
+
+          <div id="vat-metrics" class="vat-metrics">
+            <div class="vat-metric">
+              <span class="vm-k" data-i18n="vatTotalLabel">含税总额</span>
+              <strong id="vm-total" class="vm-v">¥7,600.00</strong>
+            </div>
+            <div class="vat-metric">
+              <span class="vm-k" data-i18n="vatPreTaxLabel">不含税基数</span>
+              <strong id="vm-pretax" class="vm-v">¥7,169.81</strong>
+            </div>
+            <div class="vat-metric highlight">
+              <span class="vm-k" data-i18n="vatCreditLabel">6% 可抵扣进项</span>
+              <strong id="vm-credit" class="vm-v">¥430.19</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- One-Click OA Memo Generator -->
+        <div class="card">
+          <div class="section-head">
+            <span class="section-label" data-i18n="oaTemplateLabel">一键生成 OA 报销说明单</span>
+          </div>
+          <div class="oa-tabs" id="oa-platform-tabs">
+            <button type="button" class="oa-btn active" data-oa="finance-memo" data-i18n="oaFinance">财务说明单</button>
+            <button type="button" class="oa-btn" data-oa="dingtalk" data-i18n="oaDingtalk">钉钉 OA</button>
+            <button type="button" class="oa-btn" data-oa="feishu" data-i18n="oaFeishu">飞书审批</button>
+            <button type="button" class="oa-btn" data-oa="weaver" data-i18n="oaWeaver">泛微 OA</button>
+          </div>
+          <textarea id="oa-memo-output" class="memo-box" rows="7" readonly aria-label="OA Memo Preview"></textarea>
+          <div class="action-row">
+            <button type="button" id="btn-copy-memo" class="btn btn-primary" data-i18n="copyMemoBtn">一键复制 OA 说明单</button>
+          </div>
+          <div id="memo-toast" class="toast" aria-live="polite"></div>
+        </div>
+
+        <!-- Compliance Pitfalls -->
+        <div class="card">
+          <div class="section-head">
+            <span class="section-label" data-i18n="pitfallsTitle">国内报销常见退单避坑</span>
+          </div>
+          <ul id="pitfall-list" class="pitfall-list"></ul>
+        </div>
+      </section>
+
+      <!-- ================= TAB 3: HK/MO/TW & Cross-Border ================= -->
+      <section id="panel-crossborder" class="panel" role="tabpanel" aria-labelledby="tab-btn-crossborder">
+        <div class="card">
+          <div class="section-head">
+            <span class="section-label" data-i18n="cardCalcTitle">港澳台 / 外币信用卡隐形汇损测算</span>
+          </div>
+          <div class="segmented-4" id="region-selector">
+            <button type="button" class="seg-btn active" data-region="HK">香港 HK</button>
+            <button type="button" class="seg-btn" data-region="MO">澳門 MO</button>
+            <button type="button" class="seg-btn" data-region="TW">台灣 TW</button>
+            <button type="button" class="seg-btn" data-region="CN-INTL">外币卡</button>
+          </div>
+          <p id="region-note" class="region-note"></p>
+
+          <div class="control-block compact">
+            <span class="ctrl-label" data-i18n="subAmountLabel">月订阅美元标价</span>
+            <div class="chip-row" id="usd-amount-chips">
+              <button type="button" class="chip active" data-usd="20">$20</button>
+              <button type="button" class="chip" data-usd="100">$100</button>
+              <button type="button" class="chip" data-usd="200">$200</button>
+              <button type="button" class="chip" data-usd="250">$250</button>
+            </div>
+          </div>
+
+          <div class="control-block">
+            <div class="control-row">
+              <label for="fx-fee-slider" class="ctrl-label" data-i18n="fxFeeLabel">外币跨境手续费 (FX/CBF)</label>
+              <span class="ctrl-val"><strong id="fx-fee-val">1.95%</strong></span>
+            </div>
+            <input type="range" id="fx-fee-slider" min="0" max="3.5" step="0.05" value="1.95">
+          </div>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="tw-digital-tax">
+            <span data-i18n="twTaxLabel">计入台湾 5% 境外数字服务营业税</span>
+          </label>
+
+          <div class="card-cost-grid">
+            <div class="cc-box">
+              <span class="cc-k" data-i18n="actualMonthlyLabel">实际月扣款</span>
+              <strong id="cc-total-usd" class="cc-v">$20.39</strong>
+              <span id="cc-equiv" class="cc-sub">约 ¥147.8 · HK$159</span>
+            </div>
+            <div class="cc-box warn">
+              <span class="cc-k" data-i18n="annualExtraLabel">全年隐形税费</span>
+              <strong id="cc-annual-extra" class="cc-v">$4.68 / 年</strong>
+              <span id="cc-overhead" class="cc-sub">额外溢价 +1.95%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Self-Check Checklist -->
+        <div class="card">
+          <div class="section-head">
+            <span class="section-label" data-i18n="checklistTitle">港卡 3DS / 地区限制 / 报销自查清单</span>
+          </div>
+          <div id="crossborder-checklist" class="checklist"></div>
+
+          <div class="action-row">
+            <button type="button" id="btn-export-md" class="btn btn-primary" data-i18n="exportMdBtn">导出核对清单 (.md)</button>
+            <button type="button" id="btn-copy-md" class="btn btn-secondary" data-i18n="copyMdBtn">复制清单</button>
+          </div>
+          <div id="cross-toast" class="toast" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Persistent Footer -->
+    <footer class="footer">
+      <div class="footer-links">
+        <a href="https://payforgpt.com/qiye-caigou" target="_blank" rel="noopener noreferrer" data-i18n="linkEnterprise">企业采购(6%专票)</a>
+        <a href="https://payforgpt.com/price" target="_blank" rel="noopener noreferrer" data-i18n="linkPrice">实时价格</a>
+        <a href="https://payforgpt.com/tools/invoice-reimbursement-check" target="_blank" rel="noopener noreferrer" data-i18n="linkGuide">报销指南</a>
+      </div>
+      <p id="footer-disclaimer" class="footer-note">
+        独立第三方工具（非 OpenAI / Anthropic / Google 官方）· 仅支持支付宝与对公银行转账（微信支付暂不可用）
+      </p>
+    </footer>
+  </div>
+
+  <script src="lib/finance-core.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
