@@ -17,10 +17,10 @@ test("manifest.json adheres to strict MV3 zero-invasive permission policy", () =
 
   assert.equal(manifest.manifest_version, 3);
   assert.equal(manifest.version, "1.0.0");
-  assert.equal(
-    manifest.name,
-    "AI 订阅成本与国内报销助手 — ChatGPT / Claude / Gemini (PayForGPT)"
-  );
+  assert.equal(manifest.default_locale, "zh_CN");
+  assert.equal(manifest.name, "__MSG_extName__");
+  assert.equal(manifest.short_name, "__MSG_extShortName__");
+  assert.equal(manifest.description, "__MSG_extDesc__");
   assert.equal(manifest.homepage_url, "https://payforgpt.com/tools/ai-plan-selector");
   assert.deepEqual(manifest.permissions, ["storage"]);
   assert.equal(manifest.host_permissions, undefined);
@@ -30,6 +30,15 @@ test("manifest.json adheres to strict MV3 zero-invasive permission policy", () =
   for (const sz of ["16", "32", "48", "128"]) {
     assert.equal(manifest.icons[sz], `icons/icon-${sz}.png`);
     assert.equal(manifest.action.default_icon[sz], `icons/icon-${sz}.png`);
+  }
+
+  for (const loc of ["zh_CN", "zh_TW", "en"]) {
+    const locFile = path.join(ROOT, "_locales", loc, "messages.json");
+    assert.ok(fs.existsSync(locFile), `Missing locale file: ${loc}`);
+    const msgs = JSON.parse(fs.readFileSync(locFile, "utf8"));
+    assert.ok(msgs.extName.message.length <= 45, `${loc} extName exceeds 45 chars`);
+    assert.ok(msgs.extShortName.message.length <= 12, `${loc} extShortName exceeds 12 chars`);
+    assert.ok(msgs.extDesc.message.length <= 132, `${loc} extDesc exceeds 132 chars`);
   }
 });
 

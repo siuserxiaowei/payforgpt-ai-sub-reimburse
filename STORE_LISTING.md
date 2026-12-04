@@ -88,11 +88,15 @@ Ready-to-paste metadata, descriptions, screenshots, and permission justification
 
 ---
 
-## 6. Store Visual Assets (`store-assets/`)
+## 6. Store Visual Assets & Localization (`store-assets/`)
+
+> `dist/payforgpt-ai-sub-reimburse-v1.0.0.zip` bundles `_locales/{zh_CN,zh_TW,en}/messages.json` (`name <= 45`, `short_name <= 12`, `description <= 132`) for automatic store title/summary localization on Chrome & Edge.
 
 | Asset | Dimensions | Format | File |
 | --- | --- | --- | --- |
+| Edge Partner Center Store Logo | 300×300 | 24-bit RGB PNG | `store-assets/store-logo-300x300.png` |
 | Screenshot 1 — API vs Subscription | 1280×800 | 24-bit RGB PNG | `store-assets/screenshot-1-api-vs-sub-1280x800.png` |
 | Screenshot 2 — China VAT 6% & OA Memo | 1280×800 | 24-bit RGB PNG | `store-assets/screenshot-2-vat-oa-reimburse-1280x800.png` |
 | Screenshot 3 — HK/MO/TW FX & Checklist | 1280×800 | 24-bit RGB PNG | `store-assets/screenshot-3-hk-tw-checklist-1280x800.png` |
 | Small Promotional Tile | 440×280 | 24-bit RGB PNG | `store-assets/small-promo-tile-440x280.png` |
+| Large / Marquee Promotional Tile | 1400×560 | 24-bit RGB PNG | `store-assets/large-promo-tile-1400x560.png` |

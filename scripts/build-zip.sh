@@ -11,6 +11,7 @@ rm -f "$OUT_ZIP"
 cd "$ROOT_DIR"
 zip -r -9 "$OUT_ZIP" \
   manifest.json \
+  _locales/ \
   popup.html \
   popup.css \
   popup.js \
@@ -19,7 +20,7 @@ zip -r -9 "$OUT_ZIP" \
   icons/icon-32.png \
   icons/icon-48.png \
   icons/icon-128.png \
-  -x "*.DS_Store"
+  -x "*.DS_Store" "*__MACOSX*"
 
 echo "Built package: $OUT_ZIP"
 unzip -l "$OUT_ZIP"
