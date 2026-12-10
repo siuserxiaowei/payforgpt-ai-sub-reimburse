@@ -32,7 +32,7 @@
       </button>
       <button type="button" class="tab-btn" role="tab" id="tab-btn-reimburse" aria-selected="false" aria-controls="panel-reimburse" data-tab="reimburse">
         <span class="tab-main" data-i18n="tabReimburseMain">报销与开票</span>
-        <span class="tab-sub" data-i18n="tabReimburseSub">普票/6%专票</span>
+        <span class="tab-sub" data-i18n="tabReimburseSub">普票/3%专票</span>
       </button>
       <button type="button" class="tab-btn" role="tab" id="tab-btn-crossborder" aria-selected="false" aria-controls="panel-crossborder" data-tab="crossborder">
         <span class="tab-main" data-i18n="tabCrossMain">港澳与核对</span>
@@ -174,7 +174,7 @@
               <span data-i18n="invoiceTypeLabel">3. 财务票据要求</span>
               <select id="reimburse-invoice-type">
                 <option value="ordinary-vat">国内数电普票（1–4 席 0 税点加价）</option>
-                <option value="special-vat-6">6% 增值税专票（一般纳税人抵扣）</option>
+                <option value="special-vat-6">3% 增值税专票（一般纳税人抵扣）</option>
                 <option value="unsure-pdf-risk">不清楚（对比海外英文 PDF 退单风险）</option>
               </select>
             </label>
@@ -197,10 +197,10 @@
           </div>
         </div>
 
-        <!-- 6% VAT Input Credit & Tax Summary Card -->
+        <!-- 3% VAT Input Credit & Tax Summary Card -->
         <div class="card vat-card">
           <div class="vat-head">
-            <span class="section-label" data-i18n="vatCardTitle">税点规则与 6% 专票抵扣实算</span>
+            <span class="section-label" data-i18n="vatCardTitle">税点规则与 3% 专票抵扣实算</span>
             <span id="vat-mode-badge" class="badge badge-emerald">普票 0 加点</span>
           </div>
           <p id="vat-rule-text" class="rule-text"></p>
@@ -213,11 +213,11 @@
             </div>
             <div class="vat-metric">
               <span class="vm-k" data-i18n="vatPreTaxLabel">不含税基数</span>
-              <strong id="vm-pretax" class="vm-v">¥7,169.81</strong>
+              <strong id="vm-pretax" class="vm-v">¥7,378.64</strong>
             </div>
             <div class="vat-metric highlight">
-              <span class="vm-k" data-i18n="vatCreditLabel">6% 可抵扣进项</span>
-              <strong id="vm-credit" class="vm-v">¥430.19</strong>
+              <span class="vm-k" data-i18n="vatCreditLabel">3% 可抵扣进项</span>
+              <strong id="vm-credit" class="vm-v">¥221.36</strong>
             </div>
           </div>
         </div>
@@ -319,7 +319,7 @@
     <!-- Persistent Footer -->
     <footer class="footer">
       <div class="footer-links">
-        <a href="https://payforgpt.com/qiye-caigou" target="_blank" rel="noopener noreferrer" data-i18n="linkEnterprise">企业采购(6%专票)</a>
+        <a href="https://payforgpt.com/qiye-caigou" target="_blank" rel="noopener noreferrer" data-i18n="linkEnterprise">企业采购(3%专票)</a>
         <a href="https://payforgpt.com/price" target="_blank" rel="noopener noreferrer" data-i18n="linkPrice">实时价格</a>
         <a href="https://payforgpt.com/tools/invoice-reimbursement-check" target="_blank" rel="noopener noreferrer" data-i18n="linkGuide">报销指南</a>
       </div>

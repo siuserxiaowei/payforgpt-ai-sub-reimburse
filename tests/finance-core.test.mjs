@@ -151,22 +151,22 @@ test("Prompt cache hit rate strictly reduces input cost and raises break-even th
   assert.ok(light.savingsRmb > 0);
 });
 
-test("6% China VAT input credit calculator computes exact pre-tax base and deductible VAT", () => {
+test("3% China VAT input credit calculator computes exact pre-tax base and deductible VAT", () => {
   // 5 seats * 1 month * 1520 = 7600
-  const vat = Core.computeVatNetCost(7600, 0.06);
+  const vat = Core.computeVatNetCost(7600, 0.03);
   assert.equal(vat.taxInclusiveTotal, 7600);
-  assert.equal(vat.preTaxBase, 7169.81);
-  assert.equal(vat.deductibleVat, 430.19);
-  assert.equal(vat.effectiveNetCost, 7169.81);
+  assert.equal(vat.preTaxBase, 7378.64);
+  assert.equal(vat.deductibleVat, 221.36);
+  assert.equal(vat.effectiveNetCost, 7378.64);
   assert.equal(Core.round2(vat.preTaxBase + vat.deductibleVat), 7600);
 
   // Zero / invalid safety
-  const zeroVat = Core.computeVatNetCost(-100, 0.06);
+  const zeroVat = Core.computeVatNetCost(-100, 0.03);
   assert.equal(zeroVat.taxInclusiveTotal, 0);
   assert.equal(zeroVat.deductibleVat, 0);
 });
 
-test("buildFinanceMemo enforces 20x 5-seat ¥1,520 bulk 6% VAT rule & all 4 OA templates", () => {
+test("buildFinanceMemo enforces 20x 5-seat ¥1,520 bulk 3% VAT rule & all 4 OA templates", () => {
   const bulk = Core.buildFinanceMemo({
     scenario: "enterprise-5-plus",
     invoiceType: "special-vat-6",
@@ -182,11 +182,11 @@ test("buildFinanceMemo enforces 20x 5-seat ¥1,520 bulk 6% VAT rule & all 4 OA t
   assert.equal(bulk.isExactBulkPrice, true);
   assert.equal(bulk.estimatedUnitRmb, 1520);
   assert.equal(bulk.estimatedTotalRmb, 22800);
-  assert.equal(bulk.vatBreakdown.preTaxBase, 21509.43);
-  assert.equal(bulk.vatBreakdown.deductibleVat, 1290.57);
+  assert.equal(bulk.vatBreakdown.preTaxBase, 22135.92);
+  assert.equal(bulk.vatBreakdown.deductibleVat, 664.08);
   assert.match(bulk.memoText, /星辰数智科技有限公司/);
   assert.match(bulk.memoText, /¥1,520\/席\/月/);
-  assert.match(bulk.memoText, /6% 增值税专用发票/);
+  assert.match(bulk.memoText, /3% 增值税专用发票/);
   assert.match(bulk.memoText, /微信支付暂不可用/);
   assert.match(bulk.memoText, /不要|切勿开具“办公用品”/);
 
