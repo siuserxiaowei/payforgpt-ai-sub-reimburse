@@ -14,9 +14,9 @@ Ready-to-paste metadata, descriptions, screenshots, and permission justification
 
 ## 2. Short Description / Summary (<= 132 chars)
 
-- **简体中文**: `纯本地零上传！ChatGPT / Claude / Gemini API 与包月回本计算、国内数电普票/6%专票抵扣实算、OA 报销说明单生成与港澳台跨境账单核对。`
-- **繁體中文**: `純本地零上傳！ChatGPT / Claude / Gemini API 與包月回本計算、國內數電普票/6%專票抵扣實算、OA 報銷說明單生成與港澳台跨境帳單核對。`
-- **English**: `100% local calculator for ChatGPT, Claude & Gemini API vs subscription break-even, China 6% VAT credit & OA memos, plus HK/MO/TW FX fees.`
+- **简体中文**: `纯本地零上传！ChatGPT / Claude / Gemini API 与包月回本计算、国内数电普票/3%专票抵扣实算、OA 报销说明单生成与港澳台跨境账单核对。`
+- **繁體中文**: `純本地零上傳！ChatGPT / Claude / Gemini API 與包月回本計算、國內數電普票/3%專票抵扣實算、OA 報銷說明單生成與港澳台跨境帳單核對。`
+- **English**: `100% local calculator for ChatGPT, Claude & Gemini API vs subscription break-even, China 3% VAT credit & OA memos, plus HK/MO/TW FX fees.`
 
 ---
 
@@ -32,9 +32,9 @@ Ready-to-paste metadata, descriptions, screenshots, and permission justification
    - 支持调节每日请求次数（5–300 次）、单次输入/输出 Token 预设（1.5k/6k/18k 与 500/1.5k/4k）、Prompt 缓存命中率（0%–70%）、月工作天数与汇率。
    - 实时计算 $20 / $100($125) / $200($250) 各档位每日回本临界点与推荐方案，支持**纯本地 Canvas 一键导出 960×540 分享卡 PNG**。
 
-2. **国内数电普票 / 6% 增值税专票抵扣实算与 OA 说明单生成**
-   - 自动匹配个人垫付 1–4 席（国内数电普票 0 税点加价，当天可开）与企业/高校 5 席及以上集中采购（ChatGPT 20x 满 5 席起 ¥1,520/席含 6% 增值税专用发票，支持对公银行转账与国内采购合同）。
-   - 内置 **6% 进项税抵扣计算器**：自动按 `含税总额 ÷ 1.06` 拆解不含税基数、可抵扣进项税额与一般纳税人实际净成本。
+2. **国内数电普票 / 3% 增值税专票抵扣实算与 OA 说明单生成**
+   - 自动匹配个人垫付 1–4 席（国内数电普票 0 税点加价，当天可开）与企业/高校 5 席及以上集中采购（ChatGPT 20x 满 5 席起 ¥1,520/席含 3% 增值税专用发票，支持对公银行转账与国内采购合同）。
+   - 内置 **3% 进项税抵扣计算器**：自动按 `含税总额 ÷ 1.03` 拆解不含税基数、可抵扣进项税额与一般纳税人实际净成本。
    - 一键生成适配 **财务核对说明单 / 钉钉 OA / 飞书审批 / 泛微 OA** 的标准化报销说明，并附带国内报销避坑清单（切勿开“办公用品”、海外英文 PDF Receipt 无税务监制章与 20 位电票号、三流合一核对）。
    - **严格本地隐私**：选填的公司抬头与采购用途仅暂存于浏览器当前内存用于即时拼装文本，绝不写入本地存储，绝不上传至任何服务器。
 
@@ -52,7 +52,7 @@ Ready-to-paste metadata, descriptions, screenshots, and permission justification
 **純瀏覽器本地運算、零網路上傳、零敏感權限！** 專為 ChatGPT、Claude、Gemini 用戶及跨境團隊打造的訂閱成本計算、國內報銷發票試算與港澳台外幣卡核對小工具。
 
 - **API vs 包月回本計算**：對照 OpenAI / Claude / Gemini 公開 API 費率與 Prompt 快取命中率，自動算出 $20 / $100($125) / $200($250) 回本臨界點，並可本地匯出 960×540 PNG 分享卡。
-- **國內普票 / 6% 專票實算與 OA 模板**：自動計算 6% 進項稅抵扣淨成本，一鍵生成釘釘 / 飛書 / 泛微 / 財務核對說明單；公司抬頭僅駐留記憶體，絕不儲存或上傳。
+- **國內普票 / 3% 專票實算與 OA 模板**：自動計算 3% 進項稅抵扣淨成本，一鍵生成釘釘 / 飛書 / 泛微 / 財務核對說明單；公司抬頭僅駐留記憶體，絕不儲存或上傳。
 - **港澳台外幣卡匯損與 3DS 清單**：試算港卡 ~1.95% 外幣手續費與台灣 5% 境外數位營業稅，附帶 HSBC / ZA / Mox 3DS 排查清單並支援匯出 `.md`。
 
 ---
@@ -62,7 +62,7 @@ Ready-to-paste metadata, descriptions, screenshots, and permission justification
 **100% local, zero-upload Chrome & Edge extension** for engineers, researchers, and finance teams using ChatGPT, Claude, and Gemini.
 
 - **API vs. Subscription Break-Even Calculator**: Compare OpenAI ($2.50/$10 per 1M), Anthropic Claude ($3/$15), and Google Gemini ($1.25/$10) API costs against $20 / $100($125) / $200($250) subscription tiers with prompt-caching discounts (0%–70%) and daily break-even thresholds. Export a crisp local 960×540 PNG summary card offline.
-- **China VAT (普票 / 6% 专票) & OA Memo Generator**: Compute exact 6% VAT input credit (`total / 1.06`) for general taxpayers, verify compliance pitfalls (avoiding English PDF receipts & "office supplies" categories), and generate one-click templates for DingTalk, Feishu, Weaver OA, and Finance memos. Company titles stay in RAM only — never stored or uploaded.
+- **China VAT (普票 / 3% 专票) & OA Memo Generator**: Compute exact 3% VAT input credit (`total / 1.03`) for general taxpayers, verify compliance pitfalls (avoiding English PDF receipts & "office supplies" categories), and generate one-click templates for DingTalk, Feishu, Weaver OA, and Finance memos. Company titles stay in RAM only — never stored or uploaded.
 - **HK / MO / TW Cross-Border Billing Helper**: Estimate overseas card FX markups (1.5%–3.5%) and Taiwan 5% digital VAT, review HSBC / ZA / Mox 3DS & region-lock checklists, and export as Markdown (`.md`).
 
 *Independent third-party utility by PayForGPT — not affiliated with OpenAI, Anthropic, or Google.*
@@ -81,7 +81,7 @@ Ready-to-paste metadata, descriptions, screenshots, and permission justification
 
 ## 5. Permission & Review Justifications (Chrome Web Store & Edge Add-ons)
 
-- **Single Purpose Description**: Provide a 100% local, offline browser popup calculator for comparing ChatGPT/Claude/Gemini API vs. subscription costs, estimating China VAT (0% markup ordinary VAT / 6% special VAT) input credit and OA reimbursement memos, and calculating HK/MO/TW overseas card FX fees.
+- **Single Purpose Description**: Provide a 100% local, offline browser popup calculator for comparing ChatGPT/Claude/Gemini API vs. subscription costs, estimating China VAT (0% markup ordinary VAT / 3% special VAT) input credit and OA reimbursement memos, and calculating HK/MO/TW overseas card FX fees.
 - **`storage` Permission Justification**: Used exclusively to persist non-sensitive calculator UI preferences locally (`chrome.storage.local`), such as selected language, active tab, slider defaults, and checklist ticks. Sensitive text fields (company invoice title and procurement purpose) are explicitly excluded from `chrome.storage.local` and remain strictly in volatile memory while the popup is open.
 - **Host Permissions**: None (`0` host permissions). The extension makes zero background or foreground network requests.
 - **Remote Code**: None. All HTML, CSS, and JavaScript are bundled inside the extension package.
@@ -96,7 +96,7 @@ Ready-to-paste metadata, descriptions, screenshots, and permission justification
 | --- | --- | --- | --- |
 | Edge Partner Center Store Logo | 300×300 | 24-bit RGB PNG | `store-assets/store-logo-300x300.png` |
 | Screenshot 1 — API vs Subscription | 1280×800 | 24-bit RGB PNG | `store-assets/screenshot-1-api-vs-sub-1280x800.png` |
-| Screenshot 2 — China VAT 6% & OA Memo | 1280×800 | 24-bit RGB PNG | `store-assets/screenshot-2-vat-oa-reimburse-1280x800.png` |
+| Screenshot 2 — China VAT 3% & OA Memo | 1280×800 | 24-bit RGB PNG | `store-assets/screenshot-2-vat-oa-reimburse-1280x800.png` |
 | Screenshot 3 — HK/MO/TW FX & Checklist | 1280×800 | 24-bit RGB PNG | `store-assets/screenshot-3-hk-tw-checklist-1280x800.png` |
 | Small Promotional Tile | 440×280 | 24-bit RGB PNG | `store-assets/small-promo-tile-440x280.png` |
 | Large / Marquee Promotional Tile | 1400×560 | 24-bit RGB PNG | `store-assets/large-promo-tile-1400x560.png` |
