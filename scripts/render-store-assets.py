@@ -177,7 +177,7 @@ body {{ background: radial-gradient(circle at 82% 18%, #d1fae5 0%, #faf8f4 46%, 
     </div>
     <div class="tabs">
       <div class="tab active"><span class="tm">回本计算</span><span class="ts">API vs 订阅</span></div>
-      <div class="tab"><span class="tm">报销与开票</span><span class="ts">普票/6%专票</span></div>
+      <div class="tab"><span class="tm">报销与开票</span><span class="ts">普票/3%专票</span></div>
       <div class="tab"><span class="tm">港澳与核对</span><span class="ts">跨境/避坑</span></div>
     </div>
     <div class="pbody">
@@ -226,8 +226,8 @@ body {{ background: radial-gradient(circle at 82% 18%, #d1fae5 0%, #faf8f4 46%, 
       </div>
     </div>
     <div class="pfoot">
-      <div class="flinks"><span>企业采购(6%专票)</span><span>实时价格</span><span>报销指南</span></div>
-      <div class="fnote">独立第三方工具 · 仅支持支付宝与对公银行转账</div>
+      <div class="flinks"><span>企业采购(3%专票)</span><span>实时价格</span><span>报销指南</span></div>
+      <div class="fnote">独立第三方工具 · 微信 TokenBuddy · 仅支付宝/对公转账</div>
     </div>
   </div>
 </div>
@@ -260,15 +260,15 @@ body {{ background: radial-gradient(circle at 18% 82%, #d1fae5 0%, #faf8f4 48%, 
 </style></head><body>
 <div class="canvas-1280">
   <div class="left">
-    <div class="pill"><img src="{icon_uri}" /> 国内数电普票 (0 加点) · 6% 增值税专票抵扣</div>
-    <h1><span>6% 专票抵扣实算</span><br/>一键生成钉钉 / 飞书 / 泛微 OA</h1>
-    <p class="sub">告别海外英文 PDF Receipt 财务退单！自动匹配 1–4 席普票 0 税点加价，或 ChatGPT 20x 满 5 席 ¥1,520/席含 6% 专票方案，公司抬头仅驻留内存绝不上传。</p>
+    <div class="pill"><img src="{icon_uri}" /> 国内数电普票 (0 加点) · 3% 增值税专票抵扣</div>
+    <h1><span>3% 专票抵扣实算</span><br/>一键生成钉钉 / 飞书 / 泛微 OA</h1>
+    <p class="sub">告别海外英文 PDF Receipt 财务退单！1–4 席数电普票 0 加点当天开，5 席起支持 3% 专票 + 对公合同（20x ¥1,520/席），企业开票专线微信 TokenBuddy。</p>
     <div class="features">
       <div class="feat">
         <div class="feat-dot">1</div>
         <div>
-          <div class="feat-title">6% 增值税专用发票进项抵扣精准拆解</div>
-          <div class="feat-desc">自动按 含税总额 ÷ 1.06 拆出不含税基数与可抵扣 6% 进项税额，直观展示一般纳税人实际净成本。</div>
+          <div class="feat-title">3% 增值税专用发票进项抵扣精准拆解</div>
+          <div class="feat-desc">自动按 含税总额 ÷ 1.03 拆出不含税基数与可抵扣 3% 进项税额，直观展示一般纳税人实际净成本。</div>
         </div>
       </div>
       <div class="feat">
@@ -302,7 +302,7 @@ body {{ background: radial-gradient(circle at 18% 82%, #d1fae5 0%, #faf8f4 48%, 
     </div>
     <div class="tabs">
       <div class="tab"><span class="tm">回本计算</span><span class="ts">API vs 订阅</span></div>
-      <div class="tab active"><span class="tm">报销与开票</span><span class="ts">普票/6%专票</span></div>
+      <div class="tab active"><span class="tm">报销与开票</span><span class="ts">普票/3%专票</span></div>
       <div class="tab"><span class="tm">港澳与核对</span><span class="ts">跨境/避坑</span></div>
     </div>
     <div class="pbody">
@@ -310,15 +310,15 @@ body {{ background: radial-gradient(circle at 18% 82%, #d1fae5 0%, #faf8f4 48%, 
       <div class="pcard em">
         <div class="phead">
           <span class="ptitle">ChatGPT 20x · 5 席 × 1 个月</span>
-          <span class="pbadge">5 席 ¥1,520 含 6% 专票</span>
+          <span class="pbadge">5 席 ¥1,520 含 3% 专票</span>
         </div>
         <div style="font-size:11.5px;color:#334155;line-height:1.48;">
-          批量专票方案：ChatGPT 20x 5 席起享 ¥1,520/席/月（已含 6% 增值税专票税点），支持对公银行转账与国内采购合同。
+          批量专票方案：ChatGPT 20x 5 席起享 ¥1,520/席/月（已含 3% 增值税专票 + 对公合同），企业开票微信：TokenBuddy。
         </div>
         <div class="vat-grid">
           <div class="vbox"><span class="vk">含税总额</span><span class="vv">¥7,600.00</span></div>
-          <div class="vbox"><span class="vk">不含税基数</span><span class="vv">¥7,169.81</span></div>
-          <div class="vbox hl"><span class="vk">6% 可抵扣进项</span><span class="vv">¥430.19</span></div>
+          <div class="vbox"><span class="vk">不含税基数</span><span class="vv">¥7,378.64</span></div>
+          <div class="vbox hl"><span class="vk">3% 可抵扣进项</span><span class="vv">¥221.36</span></div>
         </div>
       </div>
       <div class="pcard">
@@ -329,15 +329,15 @@ body {{ background: radial-gradient(circle at 18% 82%, #d1fae5 0%, #faf8f4 48%, 
         <div class="memo">【飞书审批｜AI 订阅工具采购与合规开票说明】
 - 发票抬头：星辰数智科技有限公司
 - 采购规格：ChatGPT 20x 月卡（5 席 × 1 个月，独立账号）
-- 进项测算：含税 ¥7,600.00 = 基数 ¥7,169.81 + 抵扣 ¥430.19
+- 进项测算：含税 ¥7,600.00 = 基数 ¥7,378.64 + 抵扣 ¥221.36
 - 开票品目：信息技术服务/软件技术服务（切勿开“办公用品”）
-- 付款通道：企业对公银行转账或支付宝（微信支付暂不可用）</div>
+- 付款通道：对公转账/支付宝 · 开票专线微信 TokenBuddy</div>
         <div class="pbtn" style="margin-top:9px;">一键复制 OA 说明单</div>
       </div>
     </div>
     <div class="pfoot">
-      <div class="flinks"><span>企业采购(6%专票)</span><span>实时价格</span><span>报销指南</span></div>
-      <div class="fnote">独立第三方工具 · 仅支持支付宝与对公银行转账</div>
+      <div class="flinks"><span>企业采购(3%专票)</span><span>实时价格</span><span>报销指南</span></div>
+      <div class="fnote">独立第三方工具 · 微信 TokenBuddy · 仅支付宝/对公转账</div>
     </div>
   </div>
 </div>
@@ -409,7 +409,7 @@ body {{ background: radial-gradient(circle at 80% 80%, #d1fae5 0%, #faf8f4 48%, 
     </div>
     <div class="tabs">
       <div class="tab"><span class="tm">回本計算</span><span class="ts">API vs 訂閱</span></div>
-      <div class="tab"><span class="tm">報銷與開票</span><span class="ts">普票/6%專票</span></div>
+      <div class="tab"><span class="tm">報銷與開票</span><span class="ts">普票/3%專票</span></div>
       <div class="tab active"><span class="tm">港澳與核對</span><span class="ts">跨境/避坑</span></div>
     </div>
     <div class="pbody">
@@ -446,8 +446,8 @@ body {{ background: radial-gradient(circle at 80% 80%, #d1fae5 0%, #faf8f4 48%, 
       </div>
     </div>
     <div class="pfoot">
-      <div class="flinks"><span>企業採購(6%專票)</span><span>即時價格</span><span>報銷指南</span></div>
-      <div class="fnote">獨立第三方工具 · 僅支援支付寶與對公銀行轉帳</div>
+      <div class="flinks"><span>企業採購(3%專票)</span><span>即時價格</span><span>報銷指南</span></div>
+      <div class="fnote">獨立第三方工具 · 微信 TokenBuddy · 僅支付寶/對公轉帳</div>
     </div>
   </div>
 </div>
@@ -500,12 +500,84 @@ html, body {{
   </div>
   <div class="hero">
     <div class="headline">AI 订阅成本与国内报销助手</div>
-    <div class="sub">ChatGPT / Claude / Gemini 回本计算 · 6%专票抵扣 · 钉钉/飞书 OA 模板</div>
+    <div class="sub">ChatGPT / Claude / Gemini 回本计算 · 3%专票抵扣 · 钉钉/飞书 OA 模板</div>
   </div>
   <div class="tags">
     <span class="tag">简/繁/EN 三语</span>
     <span class="tag">纯本地零上传</span>
     <span class="tag">payforgpt.com</span>
+  </div>
+</body></html>"""
+
+
+def large_promo_tile_html(icon_uri: str) -> str:
+    return f"""<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><style>
+* {{ box-sizing: border-box; margin: 0; padding: 0; }}
+html, body {{
+  width: 1400px; height: 560px; overflow: hidden;
+  font-family: "PingFang SC", "PingFang TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: radial-gradient(circle at 80% 30%, #d1fae5 0%, #faf8f4 48%, #f3efe6 100%);
+  color: #0f172a;
+}}
+.wrap {{
+  width: 1400px; height: 560px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 50px 96px;
+}}
+.left {{ width: 840px; display: flex; flex-direction: column; gap: 18px; }}
+.pill {{
+  display: inline-flex; align-items: center; gap: 10px; width: fit-content;
+  padding: 8px 18px; border-radius: 999px;
+  background: #ecfdf5; border: 1px solid #a7f3d0;
+  color: #065f46; font-size: 16px; font-weight: 800;
+}}
+.pill img {{ width: 22px; height: 22px; border-radius: 5px; }}
+.title {{ font-size: 46px; line-height: 1.24; font-weight: 800; letter-spacing: -0.02em; color: #0f172a; }}
+.title span {{ display: block; color: #047857; white-space: nowrap; }}
+.desc {{ font-size: 21px; line-height: 1.55; color: #334155; font-weight: 500; }}
+.chips {{ display: flex; gap: 11px; flex-wrap: nowrap; margin-top: 6px; }}
+.chip {{
+  background: #ffffff; border: 1px solid #e2e8f0; border-radius: 11px;
+  padding: 9px 15px; font-size: 14.5px; font-weight: 800; color: #0f172a; white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+}}
+.right {{
+  width: 264px; height: 356px; border-radius: 26px;
+  background: #0f172a; color: #ffffff;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px;
+  padding: 28px 22px; flex-shrink: 0;
+  box-shadow: 0 24px 52px rgba(15, 23, 42, 0.25);
+}}
+.icon-box {{
+  width: 116px; height: 116px; border-radius: 24px; background: #ffffff;
+  display: flex; align-items: center; justify-content: center; padding: 12px;
+}}
+.icon-box img {{ width: 100%; height: 100%; border-radius: 16px; }}
+.r-brand {{ text-align: center; font-size: 20px; font-weight: 800; line-height: 1.38; }}
+.r-url {{
+  background: rgba(4, 120, 87, 0.28); border: 1px solid rgba(110, 231, 183, 0.35);
+  border-radius: 999px; padding: 8px 16px; text-align: center;
+  font-size: 14px; font-weight: 700; color: #a7f3d0; line-height: 1.35;
+}}
+</style></head><body>
+  <div class="wrap">
+    <div class="left">
+      <div class="pill"><img src="{icon_uri}" /> PayForGPT · 纯本地零上传</div>
+      <div class="title">AI 订阅成本与国内报销助手<span>API 回本 · 普票 / 3% 专票实算</span></div>
+      <div class="desc">ChatGPT / Claude / Gemini 套餐对比 · 3% 专票进项抵扣 · 钉钉/飞书/泛微 OA 说明单 · 微信 TokenBuddy</div>
+      <div class="chips">
+        <span class="chip">API vs 包月临界点</span>
+        <span class="chip">1–4 席普票 0 加点</span>
+        <span class="chip">5 席起 3% 专票+合同</span>
+        <span class="chip">港澳台 3DS 自查</span>
+      </div>
+    </div>
+    <div class="right">
+      <div class="icon-box"><img src="{icon_uri}" /></div>
+      <div class="r-brand">PayForGPT ·<br/>Chrome &amp; Edge</div>
+      <div class="r-url">payforgpt.com/tools/ai-<br/>plan-selector</div>
+    </div>
   </div>
 </body></html>"""
 
@@ -543,6 +615,7 @@ def main() -> None:
     render_page(screenshot_2_html(icon_uri), OUT_DIR / "screenshot-2-vat-oa-reimburse-1280x800.png", 1280, 800)
     render_page(screenshot_3_html(icon_uri), OUT_DIR / "screenshot-3-hk-tw-checklist-1280x800.png", 1280, 800)
     render_page(promo_tile_html(icon_uri), OUT_DIR / "small-promo-tile-440x280.png", 440, 280)
+    render_page(large_promo_tile_html(icon_uri), OUT_DIR / "large-promo-tile-1400x560.png", 1400, 560)
 
 
 if __name__ == "__main__":

@@ -13,7 +13,7 @@
       tabCalcMain: "回本计算",
       tabCalcSub: "API vs 订阅",
       tabReimburseMain: "报销与开票",
-      tabReimburseSub: "普票/6%专票",
+      tabReimburseSub: "普票/3%专票",
       tabCrossMain: "港澳与核对",
       tabCrossSub: "跨境/避坑",
       modelFamilyLabel: "模型家族与参考 API 费率",
@@ -38,10 +38,10 @@
       monthsLabel: "月数",
       companyTitleLabel: "公司抬头（选填·仅内存）",
       purposeLabel: "采购用途（选填）",
-      vatCardTitle: "税点规则与 6% 专票抵扣实算",
+      vatCardTitle: "税点规则与 3% 专票抵扣实算",
       vatTotalLabel: "含税总额",
       vatPreTaxLabel: "不含税基数",
-      vatCreditLabel: "6% 可抵扣进项",
+      vatCreditLabel: "3% 可抵扣进项",
       oaTemplateLabel: "一键生成 OA 报销说明单",
       oaFinance: "财务说明单",
       oaDingtalk: "钉钉 OA",
@@ -58,10 +58,10 @@
       checklistTitle: "港卡 3DS / 地区限制 / 报销自查清单",
       exportMdBtn: "导出核对清单 (.md)",
       copyMdBtn: "复制清单",
-      linkEnterprise: "企业采购(6%专票)",
+      linkEnterprise: "企业采购(3%专票)",
       linkPrice: "实时价格",
       linkGuide: "报销指南",
-      footerDisclaimer: "独立第三方工具（非 OpenAI / Anthropic / Google 官方）· 仅支持支付宝与对公银行转账（微信支付暂不可用）",
+      footerDisclaimer: "独立第三方工具（非 OpenAI / Anthropic / Google 官方）· 企业开票微信：TokenBuddy · 仅支持支付宝与对公银行转账",
       badgeApiCheaper: "API 按量更省",
       badgeSubCheaper: "包月更划算",
       recTag: "推荐",
@@ -73,9 +73,9 @@
       breakEvenPrefix: "回本临界点：每天 ≥ ",
       breakEvenSuffix: " 次",
       apiBarName: "API 按量估算",
-      vatBadgeBulk: "5 席 ¥1,520 含 6% 专票",
-      vatBadgeSpecial: "6% 专票抵扣测算",
-      vatBadgeOrdinary: "1–4 席普票 0 加点",
+      vatBadgeBulk: "5 席 ¥1,520 含 3% 专票",
+      vatBadgeSpecial: "3% 专票抵扣测算",
+      vatBadgeOrdinary: "1–4 席普票 0 加点当天开",
       vatBadgePdfRisk: "建议改开国内普票",
     },
     "zh-TW": {
@@ -84,7 +84,7 @@
       tabCalcMain: "回本計算",
       tabCalcSub: "API vs 訂閱",
       tabReimburseMain: "報銷與開票",
-      tabReimburseSub: "普票/6%專票",
+      tabReimburseSub: "普票/3%專票",
       tabCrossMain: "港澳與核對",
       tabCrossSub: "跨境/避坑",
       modelFamilyLabel: "模型家族與參考 API 費率",
@@ -109,10 +109,10 @@
       monthsLabel: "月數",
       companyTitleLabel: "公司抬頭（選填·僅記憶體）",
       purposeLabel: "採購用途（選填）",
-      vatCardTitle: "稅點規則與 6% 專票抵扣實算",
+      vatCardTitle: "稅點規則與 3% 專票抵扣實算",
       vatTotalLabel: "含稅總額",
       vatPreTaxLabel: "不含稅基數",
-      vatCreditLabel: "6% 可抵扣進項",
+      vatCreditLabel: "3% 可抵扣進項",
       oaTemplateLabel: "一鍵生成 OA 報銷說明單",
       oaFinance: "財務說明單",
       oaDingtalk: "釘釘 OA",
@@ -129,10 +129,10 @@
       checklistTitle: "港卡 3DS / 地區限制 / 報銷自查清單",
       exportMdBtn: "匯出核對清單 (.md)",
       copyMdBtn: "複製清單",
-      linkEnterprise: "企業採購(6%專票)",
+      linkEnterprise: "企業採購(3%專票)",
       linkPrice: "即時價格",
       linkGuide: "報銷指南",
-      footerDisclaimer: "獨立第三方工具（非 OpenAI / Anthropic / Google 官方）· 僅支援支付寶與對公銀行轉帳（微信支付暫不可用）",
+      footerDisclaimer: "獨立第三方工具（非 OpenAI / Anthropic / Google 官方）· 企業開票微信：TokenBuddy · 僅支援支付寶與對公銀行轉帳",
       badgeApiCheaper: "API 按量更省",
       badgeSubCheaper: "包月更划算",
       recTag: "推薦",
@@ -144,9 +144,9 @@
       breakEvenPrefix: "回本臨界點：每天 ≥ ",
       breakEvenSuffix: " 次",
       apiBarName: "API 按量估算",
-      vatBadgeBulk: "5 席 ¥1,520 含 6% 專票",
-      vatBadgeSpecial: "6% 專票抵扣測算",
-      vatBadgeOrdinary: "1–4 席普票 0 加點",
+      vatBadgeBulk: "5 席 ¥1,520 含 3% 專票",
+      vatBadgeSpecial: "3% 專票抵扣測算",
+      vatBadgeOrdinary: "1–4 席普票 0 加點當天開",
       vatBadgePdfRisk: "建議改開國內普票",
     },
     en: {
@@ -155,7 +155,7 @@
       tabCalcMain: "Break-Even",
       tabCalcSub: "API vs Sub",
       tabReimburseMain: "China VAT",
-      tabReimburseSub: "6% / OA Memo",
+      tabReimburseSub: "3% / OA Memo",
       tabCrossMain: "HK/MO/TW",
       tabCrossSub: "FX & Checklist",
       modelFamilyLabel: "Model Family & Reference API Rate",
@@ -180,10 +180,10 @@
       monthsLabel: "Months",
       companyTitleLabel: "Company Title (RAM-only)",
       purposeLabel: "Purpose (Optional)",
-      vatCardTitle: "Tax Rule & 6% VAT Input Credit",
+      vatCardTitle: "Tax Rule & 3% VAT Input Credit",
       vatTotalLabel: "Tax-Incl. Total",
       vatPreTaxLabel: "Pre-Tax Base",
-      vatCreditLabel: "6% Input Credit",
+      vatCreditLabel: "3% Input Credit",
       oaTemplateLabel: "One-Click China OA Memo Generator",
       oaFinance: "Finance Memo",
       oaDingtalk: "DingTalk",
@@ -200,10 +200,10 @@
       checklistTitle: "HK/MO/TW 3DS & China VAT Checklist",
       exportMdBtn: "Export Checklist (.md)",
       copyMdBtn: "Copy Markdown",
-      linkEnterprise: "Enterprise (6% VAT)",
+      linkEnterprise: "Enterprise (3% VAT)",
       linkPrice: "Live Pricing",
       linkGuide: "Reimburse Guide",
-      footerDisclaimer: "Independent 3rd-party tool (not OpenAI / Anthropic / Google) · Alipay & corporate bank transfer only (no WeChat Pay)",
+      footerDisclaimer: "Independent 3rd-party tool · Corporate VAT WeChat: TokenBuddy · Alipay & corporate bank transfer only",
       badgeApiCheaper: "API is Cheaper",
       badgeSubCheaper: "Subscription Wins",
       recTag: "Best",
@@ -215,9 +215,9 @@
       breakEvenPrefix: "Break-even: ≥ ",
       breakEvenSuffix: " req/day",
       apiBarName: "API Pay-As-You-Go",
-      vatBadgeBulk: "5+ Seats ¥1,520 incl. 6% VAT",
-      vatBadgeSpecial: "6% VAT Credit Calc",
-      vatBadgeOrdinary: "1–4 Seats 0% Markup VAT",
+      vatBadgeBulk: "5+ Seats ¥1,520 incl. 3% VAT",
+      vatBadgeSpecial: "3% VAT Credit Calc",
+      vatBadgeOrdinary: "1–4 Seats 0% Same-Day",
       vatBadgePdfRisk: "Avoid English PDF Receipt",
     },
   };
@@ -257,6 +257,28 @@
 
   var lastApiCalc = null;
   var lastMemoOutput = null;
+
+  function getUtmSource() {
+    return typeof navigator !== "undefined" &&
+      navigator.userAgent &&
+      navigator.userAgent.indexOf("Edg/") !== -1
+      ? "edge_addon"
+      : "chrome_extension";
+  }
+
+  function withUtm(baseUrl) {
+    var cleanBase = String(baseUrl || "").split("?")[0];
+    return cleanBase + "?utm_source=" + getUtmSource() + "&utm_medium=extension_popup&utm_campaign=sub_reimburse";
+  }
+
+  function updateFooterLinks() {
+    var entEl = document.getElementById("link-enterprise");
+    var priceEl = document.getElementById("link-price");
+    var guideEl = document.getElementById("link-guide");
+    if (entEl) entEl.href = withUtm("https://payforgpt.com/qiye-caigou");
+    if (priceEl) priceEl.href = withUtm("https://payforgpt.com/price");
+    if (guideEl) guideEl.href = withUtm("https://payforgpt.com/tools/invoice-reimbursement-check");
+  }
 
   function t(key) {
     var dict = I18N[state.lang] || I18N["zh-CN"];
@@ -313,6 +335,9 @@
             Object.keys(state).forEach(function (k) {
               if (saved[k] !== undefined) state[k] = saved[k];
             });
+            if (state.invoiceType === "special-vat-6") {
+              state.invoiceType = "special-vat-3";
+            }
           }
           callback();
         });
@@ -327,6 +352,7 @@
     document.getElementById("app-title").textContent = t("appTitle");
     document.getElementById("app-subtitle").textContent = t("appSub");
     document.getElementById("footer-disclaimer").textContent = t("footerDisclaimer");
+    updateFooterLinks();
 
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
       var key = el.getAttribute("data-i18n");
@@ -511,10 +537,10 @@
     } else {
       discEl.textContent =
         state.lang === "en"
-          ? "OpenAI Note: 1–4 seats support 0% markup China ordinary VAT invoice; ChatGPT 20x 5+ seats at ¥1,520/seat incl. 6% special VAT invoice."
+          ? "OpenAI Note: 1–4 seats 0% markup e-fapiao same-day; 5+ seats 3% special VAT + contract (20x ¥1,520/seat). WeChat: TokenBuddy."
           : state.lang === "zh-TW"
-            ? "OpenAI 說明：1–4 席支援國內數電普票（0 加點）；ChatGPT 20x 滿 5 席起 ¥1,520/席含 6% 增值稅專票。"
-            : "OpenAI 说明：1–4 席支持国内数电普票（0 税点加价）；ChatGPT 20x 满 5 席起 ¥1,520/席含 6% 增值税专票。";
+            ? "OpenAI 說明：1–4 席數電普票 0 加點當天開；5 席起支援 3% 增值稅專票 + 對公合同（20x ¥1,520/席）。企業開票微信：TokenBuddy。"
+            : "OpenAI 说明：1–4 席数电普票 0 加点当天开；5 席起支持 3% 增值税专票 + 对公合同（ChatGPT 20x ¥1,520/席）。企业开票专线微信：TokenBuddy。";
     }
   }
 
@@ -550,7 +576,7 @@
     if (output.isBulk20x) {
       badge.className = "badge badge-emerald";
       badge.textContent = t("vatBadgeBulk");
-    } else if (state.invoiceType === "special-vat-6") {
+    } else if (state.invoiceType === "special-vat-3") {
       badge.className = "badge badge-emerald";
       badge.textContent = t("vatBadgeSpecial");
     } else if (state.invoiceType === "unsure-pdf-risk") {
@@ -572,9 +598,9 @@
       geminiBox.classList.add("hidden");
     }
 
-    // 6% VAT Metrics
+    // 3% VAT Metrics
     var metricsEl = document.getElementById("vat-metrics");
-    if (output.isBulk20x || state.invoiceType === "special-vat-6") {
+    if (output.isBulk20x || state.invoiceType === "special-vat-3") {
       metricsEl.classList.remove("hidden");
       document.getElementById("vm-total").textContent = Core.formatRmb(output.vatBreakdown.taxInclusiveTotal, true);
       document.getElementById("vm-pretax").textContent = Core.formatRmb(output.vatBreakdown.preTaxBase, true);
@@ -916,13 +942,14 @@
       c.verdictCode === "api-cheaper"
         ? "结论：当前用量下 API 按量更省，比 " + c.baseTier.name + " 约省 " + Core.formatRmb(c.savingsRmb) + "/月"
         : "结论：推荐 " + c.recommendedTier.name + "（约 " + Core.formatRmb(c.recommendedTier.rmb) + "/月），相比 API 按量约省 " + Core.formatRmb(c.savingsRmb) + "/月",
-      "在线工具：https://payforgpt.com/tools/ai-plan-selector",
+      "在线工具：" + withUtm("https://payforgpt.com/tools/ai-plan-selector"),
     ].join("\n");
   }
 
   function exportChecklistMd() {
     var md = Core.buildChecklistMarkdown({
       lang: state.lang,
+      utmSource: getUtmSource(),
       cardParams: {
         region: state.region,
         monthlyUsd: state.monthlyUsd,
@@ -1026,11 +1053,13 @@
         state.scenario = next;
         if (next === "enterprise-5-plus") {
           state.seats = Math.max(state.seats, 5);
-          state.invoiceType = "special-vat-6";
+          state.invoiceType = "special-vat-3";
           if (state.plan === "plus") state.plan = "20x";
         } else {
           state.seats = Math.min(state.seats, 4);
-          if (state.invoiceType === "special-vat-6") state.invoiceType = "ordinary-vat";
+          if (state.invoiceType === "special-vat-3" || state.invoiceType === "special-vat-6") {
+            state.invoiceType = "ordinary-vat";
+          }
         }
         savePreferences();
         renderTab2();
@@ -1127,6 +1156,7 @@
     document.getElementById("btn-copy-md").addEventListener("click", function () {
       var md = Core.buildChecklistMarkdown({
         lang: state.lang,
+        utmSource: getUtmSource(),
         cardParams: {
           region: state.region,
           monthlyUsd: state.monthlyUsd,

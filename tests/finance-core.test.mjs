@@ -22,6 +22,7 @@ test("manifest.json adheres to strict MV3 zero-invasive permission policy", () =
   assert.equal(manifest.short_name, "__MSG_extShortName__");
   assert.equal(manifest.description, "__MSG_extDesc__");
   assert.equal(manifest.homepage_url, "https://payforgpt.com/tools/ai-plan-selector");
+  assert.equal(manifest.update_url, undefined, "Must not hardcode Chrome update_url");
   assert.deepEqual(manifest.permissions, ["storage"]);
   assert.equal(manifest.host_permissions, undefined);
   assert.equal(manifest.content_scripts, undefined);
@@ -151,25 +152,26 @@ test("Prompt cache hit rate strictly reduces input cost and raises break-even th
   assert.ok(light.savingsRmb > 0);
 });
 
-test("6% China VAT input credit calculator computes exact pre-tax base and deductible VAT", () => {
-  // 5 seats * 1 month * 1520 = 7600
-  const vat = Core.computeVatNetCost(7600, 0.06);
+test("3% China VAT input credit calculator computes exact pre-tax base and deductible VAT", () => {
+  // 5 seats * 1 month * 1520 = 7600 => 7600 / 1.03 = 7378.64, VAT = 221.36
+  const vat = Core.computeVatNetCost(7600, 0.03);
   assert.equal(vat.taxInclusiveTotal, 7600);
-  assert.equal(vat.preTaxBase, 7169.81);
-  assert.equal(vat.deductibleVat, 430.19);
-  assert.equal(vat.effectiveNetCost, 7169.81);
+  assert.equal(vat.preTaxBase, 7378.64);
+  assert.equal(vat.deductibleVat, 221.36);
+  assert.equal(vat.effectiveNetCost, 7378.64);
   assert.equal(Core.round2(vat.preTaxBase + vat.deductibleVat), 7600);
+  assert.equal(Core.VAT_SPECIAL_RATE, 0.03);
 
   // Zero / invalid safety
-  const zeroVat = Core.computeVatNetCost(-100, 0.06);
+  const zeroVat = Core.computeVatNetCost(-100, 0.03);
   assert.equal(zeroVat.taxInclusiveTotal, 0);
   assert.equal(zeroVat.deductibleVat, 0);
 });
 
-test("buildFinanceMemo enforces 20x 5-seat ¥1,520 bulk 6% VAT rule & all 4 OA templates", () => {
+test("buildFinanceMemo enforces 20x 5-seat ¥1,520 bulk 3% VAT rule, TokenBuddy WeChat & all 4 OA templates", () => {
   const bulk = Core.buildFinanceMemo({
     scenario: "enterprise-5-plus",
-    invoiceType: "special-vat-6",
+    invoiceType: "special-vat-3",
     plan: "20x",
     seats: 5,
     months: 3,
@@ -180,20 +182,34 @@ test("buildFinanceMemo enforces 20x 5-seat ¥1,520 bulk 6% VAT rule & all 4 OA t
 
   assert.equal(bulk.isBulk20x, true);
   assert.equal(bulk.isExactBulkPrice, true);
+  assert.equal(bulk.invoiceType, "special-vat-3");
   assert.equal(bulk.estimatedUnitRmb, 1520);
   assert.equal(bulk.estimatedTotalRmb, 22800);
-  assert.equal(bulk.vatBreakdown.preTaxBase, 21509.43);
-  assert.equal(bulk.vatBreakdown.deductibleVat, 1290.57);
+  assert.equal(bulk.vatBreakdown.vatRate, 0.03);
+  assert.equal(bulk.vatBreakdown.preTaxBase, 22135.92);
+  assert.equal(bulk.vatBreakdown.deductibleVat, 664.08);
   assert.match(bulk.memoText, /星辰数智科技有限公司/);
   assert.match(bulk.memoText, /¥1,520\/席\/月/);
-  assert.match(bulk.memoText, /6% 增值税专用发票/);
+  assert.match(bulk.memoText, /3% 增值税专用发票/);
+  assert.match(bulk.memoText, /TokenBuddy/);
   assert.match(bulk.memoText, /微信支付暂不可用/);
   assert.match(bulk.memoText, /不要|切勿开具“办公用品”/);
+
+  // Legacy special-vat-6 input still computes cleanly at 3%
+  const legacyCompat = Core.buildFinanceMemo({
+    scenario: "enterprise-5-plus",
+    invoiceType: "special-vat-6",
+    plan: "plus",
+    seats: 5,
+    months: 1,
+  });
+  assert.equal(legacyCompat.invoiceType, "special-vat-3");
+  assert.equal(legacyCompat.vatBreakdown.vatRate, 0.03);
 
   // Test DingTalk, Feishu, Weaver OA templates
   const ding = Core.buildFinanceMemo({
     scenario: "enterprise-5-plus",
-    invoiceType: "special-vat-6",
+    invoiceType: "special-vat-3",
     plan: "20x",
     seats: 5,
     months: 1,
@@ -201,6 +217,8 @@ test("buildFinanceMemo enforces 20x 5-seat ¥1,520 bulk 6% VAT rule & all 4 OA t
   });
   assert.match(ding.memoText, /钉钉 OA 审批/);
   assert.match(ding.memoText, /¥7,600/);
+  assert.match(ding.memoText, /3% 增值税专用发票/);
+  assert.match(ding.memoText, /TokenBuddy/);
 
   const feishu = Core.buildFinanceMemo({
     scenario: "personal-1-4",
@@ -211,17 +229,19 @@ test("buildFinanceMemo enforces 20x 5-seat ¥1,520 bulk 6% VAT rule & all 4 OA t
     oaPlatform: "feishu",
   });
   assert.match(feishu.memoText, /飞书审批/);
-  assert.match(feishu.memoText, /0 税点加价/);
+  assert.match(feishu.memoText, /0 加点当天开/);
+  assert.match(feishu.memoText, /TokenBuddy/);
 
   const weaver = Core.buildFinanceMemo({
     scenario: "enterprise-5-plus",
-    invoiceType: "special-vat-6",
+    invoiceType: "special-vat-3",
     plan: "20x",
     seats: 6,
     months: 1,
     oaPlatform: "weaver",
   });
   assert.match(weaver.memoText, /泛微 OA 采购立项/);
+  assert.match(weaver.memoText, /3% 专票/);
   assert.match(weaver.memoText, /三流一致/);
 });
 
@@ -271,11 +291,13 @@ test("Overseas card fee calculator & Markdown checklist export for HK/MO/TW", ()
 
   const md = Core.buildChecklistMarkdown({
     lang: "zh-CN",
+    utmSource: "edge_addon",
     cardParams: { region: "TW", monthlyUsd: 200, fxFeePercent: 1.5, includeTwDigitalTax: true },
     checkedIds: ["hk-bank-3ds"],
   });
   assert.match(md, /AI 订阅跨境刷卡与国内报销核对清单/);
   assert.match(md, /- \[x\] \*\*\[香港港卡\]/);
   assert.match(md, /不要开「办公用品」/);
-  assert.match(md, /payforgpt\.com\/qiye-caigou/);
+  assert.match(md, /payforgpt\.com\/qiye-caigou\?utm_source=edge_addon&utm_medium=extension_popup&utm_campaign=sub_reimburse/);
+  assert.match(md, /TokenBuddy/);
 });

@@ -15,8 +15,8 @@ A 100% local, zero-upload Chrome & Microsoft Edge Manifest V3 browser extension 
    - Live monthly USD/RMB cost comparison bars, daily break-even thresholds, and **offline 960×540 PNG share card export** via HTML5 Canvas.
 
 2. **Tab 2 — China VAT Invoice & OA Reimbursement Assistant (`报销与开票`)**
-   - Supports `1–4 席` domestic e-fapiao ordinary VAT invoice (0% tax markup, same-day issue) and `5+ 席` enterprise procurement (`ChatGPT 20x` from 5 seats at `¥1,520/seat/mo` inclusive of **6% VAT special invoice**, corporate bank transfer & domestic contract).
-   - **6% VAT Input Credit Calculator**: Breaks down tax-inclusive total into pre-tax base (`total / 1.06`) and deductible 6% input VAT for China general taxpayers (一般纳税人).
+   - Supports `1–4 席` domestic e-fapiao ordinary VAT invoice (0% tax markup, same-day issue) and `5+ 席` enterprise procurement (`ChatGPT 20x` from 5 seats at `¥1,520/seat/mo` inclusive of **3% VAT special invoice** + domestic contract, corporate bank transfer; dedicated corporate invoicing WeChat: **`TokenBuddy`**).
+   - **3% VAT Input Credit Calculator**: Breaks down tax-inclusive total into pre-tax base (`total / 1.03`) and deductible 3% input VAT for China general taxpayers (一般纳税人).
    - **One-Click OA Memo Templates**: Tailored copy for **财务核对说明单**, **钉钉 OA**, **飞书审批**, and **泛微 OA**.
    - **Compliance Pitfall Checklist**: Flags `"办公用品"` category rejections, overseas English PDF receipt rejections, and "three-flow alignment" (三流合一), plus Gemini iOS Turkey direct top-up warranty disclosure.
    - **Strict Privacy**: Company invoice title stays strictly in RAM and is never saved to `chrome.storage.local` or transmitted over any network.
@@ -54,7 +54,7 @@ bash scripts/build-zip.sh
 
 - Web AI Plan & Break-Even Tool: https://payforgpt.com/tools/ai-plan-selector
 - China Invoice & Reimbursement Guide: https://payforgpt.com/tools/invoice-reimbursement-check
-- Enterprise Procurement (5+ Seats 6% VAT): https://payforgpt.com/qiye-caigou
+- Enterprise Procurement (5+ Seats 3% VAT, WeChat: `TokenBuddy`): https://payforgpt.com/qiye-caigou
 - Live Retail Pricing: https://payforgpt.com/price
 - Privacy Policy: [PRIVACY.md](./PRIVACY.md)
 
