@@ -15,8 +15,8 @@ A 100% local, zero-upload Chrome & Microsoft Edge Manifest V3 browser extension 
    - Live monthly USD/RMB cost comparison bars, daily break-even thresholds, and **offline 960×540 PNG share card export** via HTML5 Canvas.
 
 2. **Tab 2 — China VAT Invoice & OA Reimbursement Assistant (`报销与开票`)**
-   - Supports `1–4 席` domestic e-fapiao ordinary VAT invoice (0% tax markup, same-day issue) and `5+ 席` enterprise procurement (`ChatGPT 20x` from 5 seats at `¥1,520/seat/mo` inclusive of **3% VAT special invoice**, corporate bank transfer & domestic contract).
-   - **3% VAT Input Credit Calculator**: Breaks down tax-inclusive total into pre-tax base (`total / 1.03`) and deductible 3% input VAT for China general taxpayers (一般纳税人).
+   - Domestic China e-invoice (1% general / 3% VAT special invoice; tax-included total quoted separately before payment). Confirm the invoice title, category and issue date in writing before payment. For invoicing or support, contact `siuserxiaowei` on WeChat.
+   - **3% VAT Input Credit Calculator**: Estimates the pre-tax amount (`total / 1.03`) and potential input VAT for eligible general taxpayers. All amounts are examples. Use the written quote for payment.
    - **One-Click OA Memo Templates**: Tailored copy for **财务核对说明单**, **钉钉 OA**, **飞书审批**, and **泛微 OA**.
    - **Compliance Pitfall Checklist**: Flags `"办公用品"` category rejections, overseas English PDF receipt rejections, and "three-flow alignment" (三流合一), plus Gemini iOS Turkey direct top-up warranty disclosure.
    - **Strict Privacy**: Company invoice title stays strictly in RAM and is never saved to `chrome.storage.local` or transmitted over any network.
@@ -53,14 +53,15 @@ bash scripts/build-zip.sh
 ## Links
 
 - Web AI Plan & Break-Even Tool: https://payforgpt.com/tools/ai-plan-selector
-- China Invoice & Reimbursement Guide: https://payforgpt.com/tools/invoice-reimbursement-check
-- Enterprise Procurement (5+ Seats 3% VAT): https://payforgpt.com/qiye-caigou
+- China Invoice Guide: https://payforgpt.com/invoices
+- Research Lab Procurement: https://payforgpt.com/lab
+- Enterprise Procurement: https://payforgpt.com/qiye-caigou
 - Live Retail Pricing: https://payforgpt.com/price
 - Privacy Policy: [PRIVACY.md](./PRIVACY.md)
 
-### 2026-12 口径更新与延伸入口
+### PayForGPT 开票与售后（2026-12-19 核对）
 
-> **2026-12 开票口径更新**：国内合规企业主体开具的增值税专用发票已统一为 **3% 小规模/小微企业增值税专用发票**（1–4 席数电普票 0 加点当天开；5 席起或企业/高校对公支持 3% 专票、对公转账与盖章合同），旧版“6% 专票”表述已停用。开票与企业采购请付款前加专线微信 `siuserxiaowei`（小伟）核对抬头与付款方式（普通个人订单核单与售后维持客服微信 `TokenBuddy`）。
+> 国内数电普票票面税率 1%，专票票面税率 3%，含票实付金额另行报价（付款前书面确认抬头、类目与开票时间）。开票、采购与售后请联系微信 siuserxiaowei（小伟）。扩展内的试算金额仅作示例，以书面报价为准。
 
 - 开通前核对服务边界、临时 Session 处理方式与售后规则：[PayForGPT 信任与安全说明](https://payforgpt.com/trust)
 - Codex 额度、Plus / Pro 5x / Pro 20x 档位怎么选：[Codex 充值与档位说明](https://payforgpt.com/codex)

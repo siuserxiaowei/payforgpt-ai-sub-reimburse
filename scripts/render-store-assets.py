@@ -177,7 +177,7 @@ body {{ background: radial-gradient(circle at 82% 18%, #d1fae5 0%, #faf8f4 46%, 
     </div>
     <div class="tabs">
       <div class="tab active"><span class="tm">回本计算</span><span class="ts">API vs 订阅</span></div>
-      <div class="tab"><span class="tm">报销与开票</span><span class="ts">普票/3%专票</span></div>
+      <div class="tab"><span class="tm">报销与开票</span><span class="ts">1%普票/3%专票</span></div>
       <div class="tab"><span class="tm">港澳与核对</span><span class="ts">跨境/避坑</span></div>
     </div>
     <div class="pbody">
@@ -226,8 +226,8 @@ body {{ background: radial-gradient(circle at 82% 18%, #d1fae5 0%, #faf8f4 46%, 
       </div>
     </div>
     <div class="pfoot">
-      <div class="flinks"><span>企业采购(3%专票)</span><span>实时价格</span><span>报销指南</span></div>
-      <div class="fnote">独立第三方工具 · 微信 TokenBuddy · 仅支付宝/对公转账</div>
+      <div class="flinks"><span>企业采购</span><span>实时价格</span><span>报销指南</span></div>
+      <div class="fnote">独立第三方工具 · 微信 siuserxiaowei（小伟） · 仅支付宝/对公转账</div>
     </div>
   </div>
 </div>
@@ -260,15 +260,15 @@ body {{ background: radial-gradient(circle at 18% 82%, #d1fae5 0%, #faf8f4 48%, 
 </style></head><body>
 <div class="canvas-1280">
   <div class="left">
-    <div class="pill"><img src="{icon_uri}" /> 国内数电普票 (0 加点) · 3% 增值税专票抵扣</div>
-    <h1><span>3% 专票抵扣实算</span><br/>一键生成钉钉 / 飞书 / 泛微 OA</h1>
-    <p class="sub">告别海外英文 PDF Receipt 财务退单！1–4 席数电普票 0 加点当天开，5 席起支持 3% 专票 + 对公合同（20x ¥1,520/席），企业开票专线微信 TokenBuddy。</p>
+    <div class="pill"><img src="{icon_uri}" /> 1% 国内数电普票 · 3% 增值税专票</div>
+    <h1><span>3% 专票进项试算</span><br/>一键生成钉钉 / 飞书 / 泛微 OA</h1>
+    <p class="sub">国内数电普票票面税率 1%，专票票面税率 3%，含票实付金额另行报价（付款前书面确认抬头、类目与开票时间）。开票与售后微信 siuserxiaowei（小伟）。</p>
     <div class="features">
       <div class="feat">
         <div class="feat-dot">1</div>
         <div>
-          <div class="feat-title">3% 增值税专用发票进项抵扣精准拆解</div>
-          <div class="feat-desc">自动按 含税总额 ÷ 1.03 拆出不含税基数与可抵扣 3% 进项税额，直观展示一般纳税人实际净成本。</div>
+          <div class="feat-title">3% 增值税专用发票进项试算</div>
+          <div class="feat-desc">按示例含税总额 ÷ 1.03 拆出不含税金额和进项税额，抵扣条件由财务核实。</div>
         </div>
       </div>
       <div class="feat">
@@ -302,7 +302,7 @@ body {{ background: radial-gradient(circle at 18% 82%, #d1fae5 0%, #faf8f4 48%, 
     </div>
     <div class="tabs">
       <div class="tab"><span class="tm">回本计算</span><span class="ts">API vs 订阅</span></div>
-      <div class="tab active"><span class="tm">报销与开票</span><span class="ts">普票/3%专票</span></div>
+      <div class="tab active"><span class="tm">报销与开票</span><span class="ts">1%普票/3%专票</span></div>
       <div class="tab"><span class="tm">港澳与核对</span><span class="ts">跨境/避坑</span></div>
     </div>
     <div class="pbody">
@@ -310,15 +310,15 @@ body {{ background: radial-gradient(circle at 18% 82%, #d1fae5 0%, #faf8f4 48%, 
       <div class="pcard em">
         <div class="phead">
           <span class="ptitle">ChatGPT 20x · 5 席 × 1 个月</span>
-          <span class="pbadge">5 席 ¥1,520 含 3% 专票</span>
+          <span class="pbadge">3% 专票试算</span>
         </div>
         <div style="font-size:11.5px;color:#334155;line-height:1.48;">
-          批量专票方案：ChatGPT 20x 5 席起享 ¥1,520/席/月（已含 3% 增值税专票 + 对公合同），企业开票微信：TokenBuddy。
+          国内数电普票票面税率 1%，专票票面税率 3%，含票实付金额另行报价（付款前书面确认抬头、类目与开票时间）。
         </div>
         <div class="vat-grid">
-          <div class="vbox"><span class="vk">含税总额</span><span class="vv">¥7,600.00</span></div>
+          <div class="vbox"><span class="vk">示例含税总额</span><span class="vv">¥7,600.00</span></div>
           <div class="vbox"><span class="vk">不含税基数</span><span class="vv">¥7,378.64</span></div>
-          <div class="vbox hl"><span class="vk">3% 可抵扣进项</span><span class="vv">¥221.36</span></div>
+          <div class="vbox hl"><span class="vk">3% 进项估算</span><span class="vv">¥221.36</span></div>
         </div>
       </div>
       <div class="pcard">
@@ -329,15 +329,15 @@ body {{ background: radial-gradient(circle at 18% 82%, #d1fae5 0%, #faf8f4 48%, 
         <div class="memo">【飞书审批｜AI 订阅工具采购与合规开票说明】
 - 发票抬头：星辰数智科技有限公司
 - 采购规格：ChatGPT 20x 月卡（5 席 × 1 个月，独立账号）
-- 进项测算：含税 ¥7,600.00 = 基数 ¥7,378.64 + 抵扣 ¥221.36
+- 试算示例：含税 ¥7,600.00 = 基数 ¥7,378.64 + 进项 ¥221.36
 - 开票品目：信息技术服务/软件技术服务（切勿开“办公用品”）
-- 付款通道：对公转账/支付宝 · 开票专线微信 TokenBuddy</div>
+- 付款通道：对公转账/支付宝 · 开票专线微信 siuserxiaowei（小伟）</div>
         <div class="pbtn" style="margin-top:9px;">一键复制 OA 说明单</div>
       </div>
     </div>
     <div class="pfoot">
-      <div class="flinks"><span>企业采购(3%专票)</span><span>实时价格</span><span>报销指南</span></div>
-      <div class="fnote">独立第三方工具 · 微信 TokenBuddy · 仅支付宝/对公转账</div>
+      <div class="flinks"><span>企业采购</span><span>实时价格</span><span>报销指南</span></div>
+      <div class="fnote">独立第三方工具 · 微信 siuserxiaowei（小伟） · 仅支付宝/对公转账</div>
     </div>
   </div>
 </div>
@@ -409,7 +409,7 @@ body {{ background: radial-gradient(circle at 80% 80%, #d1fae5 0%, #faf8f4 48%, 
     </div>
     <div class="tabs">
       <div class="tab"><span class="tm">回本計算</span><span class="ts">API vs 訂閱</span></div>
-      <div class="tab"><span class="tm">報銷與開票</span><span class="ts">普票/3%專票</span></div>
+      <div class="tab"><span class="tm">報銷與開票</span><span class="ts">1%普票/3%專票</span></div>
       <div class="tab active"><span class="tm">港澳與核對</span><span class="ts">跨境/避坑</span></div>
     </div>
     <div class="pbody">
@@ -446,8 +446,8 @@ body {{ background: radial-gradient(circle at 80% 80%, #d1fae5 0%, #faf8f4 48%, 
       </div>
     </div>
     <div class="pfoot">
-      <div class="flinks"><span>企業採購(3%專票)</span><span>即時價格</span><span>報銷指南</span></div>
-      <div class="fnote">獨立第三方工具 · 微信 TokenBuddy · 僅支付寶/對公轉帳</div>
+      <div class="flinks"><span>企業採購</span><span>即時價格</span><span>報銷指南</span></div>
+      <div class="fnote">獨立第三方工具 · 微信 siuserxiaowei（小伟） · 僅支付寶/對公轉帳</div>
     </div>
   </div>
 </div>
@@ -564,12 +564,12 @@ html, body {{
   <div class="wrap">
     <div class="left">
       <div class="pill"><img src="{icon_uri}" /> PayForGPT · 纯本地零上传</div>
-      <div class="title">AI 订阅成本与国内报销助手<span>API 回本 · 普票 / 3% 专票实算</span></div>
-      <div class="desc">ChatGPT / Claude / Gemini 套餐对比 · 3% 专票进项抵扣 · 钉钉/飞书/泛微 OA 说明单 · 微信 TokenBuddy</div>
+      <div class="title">AI 订阅成本与国内报销助手<span>API 回本 · 1% 普票 / 3% 专票试算</span></div>
+      <div class="desc">ChatGPT / Claude / Gemini 套餐对比 · 3% 专票进项抵扣 · 钉钉/飞书/泛微 OA 说明单 · 微信 siuserxiaowei（小伟）</div>
       <div class="chips">
         <span class="chip">API vs 包月临界点</span>
-        <span class="chip">1–4 席普票 0 加点</span>
-        <span class="chip">5 席起 3% 专票+合同</span>
+        <span class="chip">数电普票票面税率 1%</span>
+        <span class="chip">专票票面税率 3%</span>
         <span class="chip">港澳台 3DS 自查</span>
       </div>
     </div>

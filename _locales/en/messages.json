@@ -6,7 +6,7 @@
     "message": "AI VAT Calc"
   },
   "extDesc": {
-    "message": "100% local ChatGPT, Claude & Gemini API vs subscription calculator, China 3% VAT & OA memo generator, and HK/MO/TW FX fee checker."
+    "message": "Local ChatGPT, Claude & Gemini cost calculator, China e-invoices (1% general / 3% special), OA memos and HK/MO/TW fees."
   },
   "extActionTitle": {
     "message": "AI Cost & China VAT Helper (PayForGPT)"

@@ -13,7 +13,7 @@
       tabCalcMain: "回本计算",
       tabCalcSub: "API vs 订阅",
       tabReimburseMain: "报销与开票",
-      tabReimburseSub: "普票/3%专票",
+      tabReimburseSub: "1%普票/3%专票",
       tabCrossMain: "港澳与核对",
       tabCrossSub: "跨境/避坑",
       modelFamilyLabel: "模型家族与参考 API 费率",
@@ -35,13 +35,16 @@
       planTierLabel: "2. 计划档位",
       seatsLabel: "席位",
       invoiceTypeLabel: "3. 财务票据要求",
+      invoiceOrdinary: "国内数电普票（票面税率 1%）",
+      invoiceSpecial: "增值税专票（票面税率 3%）",
+      invoiceUnsure: "待确认（核对海外英文收据）",
       monthsLabel: "月数",
       companyTitleLabel: "公司抬头（选填·仅内存）",
       purposeLabel: "采购用途（选填）",
-      vatCardTitle: "税点规则与 3% 专票抵扣实算",
-      vatTotalLabel: "含税总额",
+      vatCardTitle: "票面税率与专票试算",
+      vatTotalLabel: "示例含税总额",
       vatPreTaxLabel: "不含税基数",
-      vatCreditLabel: "3% 可抵扣进项",
+      vatCreditLabel: "3% 进项估算",
       oaTemplateLabel: "一键生成 OA 报销说明单",
       oaFinance: "财务说明单",
       oaDingtalk: "钉钉 OA",
@@ -58,10 +61,10 @@
       checklistTitle: "港卡 3DS / 地区限制 / 报销自查清单",
       exportMdBtn: "导出核对清单 (.md)",
       copyMdBtn: "复制清单",
-      linkEnterprise: "企业采购(3%专票)",
+      linkEnterprise: "企业采购",
       linkPrice: "实时价格",
       linkGuide: "报销指南",
-      footerDisclaimer: "独立第三方工具（非 OpenAI / Anthropic / Google 官方）· 企业开票微信：TokenBuddy · 仅支持支付宝与对公银行转账",
+      footerDisclaimer: "独立第三方工具（非 OpenAI / Anthropic / Google 官方）· 开票与售后微信：siuserxiaowei（小伟） · 仅支持支付宝与对公银行转账",
       badgeApiCheaper: "API 按量更省",
       badgeSubCheaper: "包月更划算",
       recTag: "推荐",
@@ -73,10 +76,9 @@
       breakEvenPrefix: "回本临界点：每天 ≥ ",
       breakEvenSuffix: " 次",
       apiBarName: "API 按量估算",
-      vatBadgeBulk: "5 席 ¥1,520 含 3% 专票",
-      vatBadgeSpecial: "3% 专票抵扣测算",
-      vatBadgeOrdinary: "1–4 席普票 0 加点当天开",
-      vatBadgePdfRisk: "建议改开国内普票",
+      vatBadgeSpecial: "3% 专票试算",
+      vatBadgeOrdinary: "普票票面税率 1%",
+      vatBadgePdfRisk: "向财务核实票种",
     },
     "zh-TW": {
       appTitle: "AI 成本與報銷助手",
@@ -84,7 +86,7 @@
       tabCalcMain: "回本計算",
       tabCalcSub: "API vs 訂閱",
       tabReimburseMain: "報銷與開票",
-      tabReimburseSub: "普票/3%專票",
+      tabReimburseSub: "1%普票/3%專票",
       tabCrossMain: "港澳與核對",
       tabCrossSub: "跨境/避坑",
       modelFamilyLabel: "模型家族與參考 API 費率",
@@ -106,13 +108,16 @@
       planTierLabel: "2. 方案檔位",
       seatsLabel: "席位",
       invoiceTypeLabel: "3. 財務票據要求",
+      invoiceOrdinary: "國內數電普票（票面稅率 1%）",
+      invoiceSpecial: "增值稅專票（票面稅率 3%）",
+      invoiceUnsure: "待確認（核對海外英文收據）",
       monthsLabel: "月數",
       companyTitleLabel: "公司抬頭（選填·僅記憶體）",
       purposeLabel: "採購用途（選填）",
-      vatCardTitle: "稅點規則與 3% 專票抵扣實算",
-      vatTotalLabel: "含稅總額",
+      vatCardTitle: "票面稅率與專票試算",
+      vatTotalLabel: "範例含稅總額",
       vatPreTaxLabel: "不含稅基數",
-      vatCreditLabel: "3% 可抵扣進項",
+      vatCreditLabel: "3% 進項估算",
       oaTemplateLabel: "一鍵生成 OA 報銷說明單",
       oaFinance: "財務說明單",
       oaDingtalk: "釘釘 OA",
@@ -129,10 +134,10 @@
       checklistTitle: "港卡 3DS / 地區限制 / 報銷自查清單",
       exportMdBtn: "匯出核對清單 (.md)",
       copyMdBtn: "複製清單",
-      linkEnterprise: "企業採購(3%專票)",
+      linkEnterprise: "企業採購",
       linkPrice: "即時價格",
       linkGuide: "報銷指南",
-      footerDisclaimer: "獨立第三方工具（非 OpenAI / Anthropic / Google 官方）· 企業開票微信：TokenBuddy · 僅支援支付寶與對公銀行轉帳",
+      footerDisclaimer: "獨立第三方工具（非 OpenAI / Anthropic / Google 官方）· 開票與售後微信：siuserxiaowei（小伟） · 僅支援支付寶與對公銀行轉帳",
       badgeApiCheaper: "API 按量更省",
       badgeSubCheaper: "包月更划算",
       recTag: "推薦",
@@ -144,10 +149,9 @@
       breakEvenPrefix: "回本臨界點：每天 ≥ ",
       breakEvenSuffix: " 次",
       apiBarName: "API 按量估算",
-      vatBadgeBulk: "5 席 ¥1,520 含 3% 專票",
-      vatBadgeSpecial: "3% 專票抵扣測算",
-      vatBadgeOrdinary: "1–4 席普票 0 加點當天開",
-      vatBadgePdfRisk: "建議改開國內普票",
+      vatBadgeSpecial: "3% 專票試算",
+      vatBadgeOrdinary: "普票票面稅率 1%",
+      vatBadgePdfRisk: "向財務核實票種",
     },
     en: {
       appTitle: "AI Cost & VAT Helper",
@@ -155,7 +159,7 @@
       tabCalcMain: "Break-Even",
       tabCalcSub: "API vs Sub",
       tabReimburseMain: "China VAT",
-      tabReimburseSub: "3% / OA Memo",
+      tabReimburseSub: "1% / 3% VAT",
       tabCrossMain: "HK/MO/TW",
       tabCrossSub: "FX & Checklist",
       modelFamilyLabel: "Model Family & Reference API Rate",
@@ -177,13 +181,16 @@
       planTierLabel: "2. Plan Tier",
       seatsLabel: "Seats",
       invoiceTypeLabel: "3. China VAT Invoice Type",
+      invoiceOrdinary: "General e-invoice (1%)",
+      invoiceSpecial: "Special VAT invoice (3%)",
+      invoiceUnsure: "Unsure (check overseas receipt)",
       monthsLabel: "Months",
       companyTitleLabel: "Company Title (RAM-only)",
       purposeLabel: "Purpose (Optional)",
-      vatCardTitle: "Tax Rule & 3% VAT Input Credit",
-      vatTotalLabel: "Tax-Incl. Total",
+      vatCardTitle: "Invoice rates & VAT estimate",
+      vatTotalLabel: "Example total",
       vatPreTaxLabel: "Pre-Tax Base",
-      vatCreditLabel: "3% Input Credit",
+      vatCreditLabel: "Est. VAT (3%)",
       oaTemplateLabel: "One-Click China OA Memo Generator",
       oaFinance: "Finance Memo",
       oaDingtalk: "DingTalk",
@@ -200,10 +207,10 @@
       checklistTitle: "HK/MO/TW 3DS & China VAT Checklist",
       exportMdBtn: "Export Checklist (.md)",
       copyMdBtn: "Copy Markdown",
-      linkEnterprise: "Enterprise (3% VAT)",
+      linkEnterprise: "Enterprise",
       linkPrice: "Live Pricing",
       linkGuide: "Reimburse Guide",
-      footerDisclaimer: "Independent 3rd-party tool · Corporate VAT WeChat: TokenBuddy · Alipay & corporate bank transfer only",
+      footerDisclaimer: "Independent 3rd-party tool · Invoicing & support on WeChat: siuserxiaowei · Alipay & corporate bank transfer only",
       badgeApiCheaper: "API is Cheaper",
       badgeSubCheaper: "Subscription Wins",
       recTag: "Best",
@@ -215,10 +222,9 @@
       breakEvenPrefix: "Break-even: ≥ ",
       breakEvenSuffix: " req/day",
       apiBarName: "API Pay-As-You-Go",
-      vatBadgeBulk: "5+ Seats ¥1,520 incl. 3% VAT",
-      vatBadgeSpecial: "3% VAT Credit Calc",
-      vatBadgeOrdinary: "1–4 Seats 0% Same-Day",
-      vatBadgePdfRisk: "Avoid English PDF Receipt",
+      vatBadgeSpecial: "3% VAT example",
+      vatBadgeOrdinary: "1% general invoice",
+      vatBadgePdfRisk: "Verify with finance",
     },
   };
 
@@ -535,12 +541,7 @@
     } else if (state.family === "anthropic") {
       discEl.textContent = Core.CLAUDE_DISCLOSURE[state.lang] || Core.CLAUDE_DISCLOSURE["zh-CN"];
     } else {
-      discEl.textContent =
-        state.lang === "en"
-          ? "OpenAI Note: 1–4 seats 0% markup e-fapiao same-day; 5+ seats 3% special VAT + contract (20x ¥1,520/seat). WeChat: TokenBuddy."
-          : state.lang === "zh-TW"
-            ? "OpenAI 說明：1–4 席數電普票 0 加點當天開；5 席起支援 3% 增值稅專票 + 對公合同（20x ¥1,520/席）。企業開票微信：TokenBuddy。"
-            : "OpenAI 说明：1–4 席数电普票 0 加点当天开；5 席起支持 3% 增值税专票 + 对公合同（ChatGPT 20x ¥1,520/席）。企业开票专线微信：TokenBuddy。";
+      discEl.textContent = "PayForGPT · " + Core.INVOICE_POLICY[state.lang] + " " + Core.INVOICE_CONTACT[state.lang];
     }
   }
 
@@ -573,10 +574,7 @@
 
     // VAT Badge & Rule Text
     var badge = document.getElementById("vat-mode-badge");
-    if (output.isBulk20x) {
-      badge.className = "badge badge-emerald";
-      badge.textContent = t("vatBadgeBulk");
-    } else if (state.invoiceType === "special-vat-3") {
+    if (output.vatBreakdown) {
       badge.className = "badge badge-emerald";
       badge.textContent = t("vatBadgeSpecial");
     } else if (state.invoiceType === "unsure-pdf-risk") {
@@ -587,7 +585,7 @@
       badge.textContent = t("vatBadgeOrdinary");
     }
 
-    document.getElementById("vat-rule-text").textContent = output.pricingAndTaxRule;
+    document.getElementById("vat-rule-text").textContent = Core.INVOICE_POLICY[state.lang] + " " + Core.INVOICE_CONTACT[state.lang];
 
     // Gemini disclosure warning
     var geminiBox = document.getElementById("gemini-warning");
@@ -600,7 +598,7 @@
 
     // 3% VAT Metrics
     var metricsEl = document.getElementById("vat-metrics");
-    if (output.isBulk20x || state.invoiceType === "special-vat-3") {
+    if (output.vatBreakdown) {
       metricsEl.classList.remove("hidden");
       document.getElementById("vm-total").textContent = Core.formatRmb(output.vatBreakdown.taxInclusiveTotal, true);
       document.getElementById("vm-pretax").textContent = Core.formatRmb(output.vatBreakdown.preTaxBase, true);

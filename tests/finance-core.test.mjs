@@ -168,7 +168,7 @@ test("3% China VAT input credit calculator computes exact pre-tax base and deduc
   assert.equal(zeroVat.deductibleVat, 0);
 });
 
-test("buildFinanceMemo enforces 20x 5-seat ¥1,520 bulk 3% VAT rule, TokenBuddy WeChat & all 4 OA templates", () => {
+test("buildFinanceMemo labels bulk VAT calculations as examples and includes the invoice contact in OA templates", () => {
   const bulk = Core.buildFinanceMemo({
     scenario: "enterprise-5-plus",
     invoiceType: "special-vat-3",
@@ -181,7 +181,7 @@ test("buildFinanceMemo enforces 20x 5-seat ¥1,520 bulk 3% VAT rule, TokenBuddy 
   });
 
   assert.equal(bulk.isBulk20x, true);
-  assert.equal(bulk.isExactBulkPrice, true);
+  assert.equal(bulk.isExactBulkPrice, false);
   assert.equal(bulk.invoiceType, "special-vat-3");
   assert.equal(bulk.estimatedUnitRmb, 1520);
   assert.equal(bulk.estimatedTotalRmb, 22800);
@@ -189,9 +189,9 @@ test("buildFinanceMemo enforces 20x 5-seat ¥1,520 bulk 3% VAT rule, TokenBuddy 
   assert.equal(bulk.vatBreakdown.preTaxBase, 22135.92);
   assert.equal(bulk.vatBreakdown.deductibleVat, 664.08);
   assert.match(bulk.memoText, /星辰数智科技有限公司/);
-  assert.match(bulk.memoText, /¥1,520\/席\/月/);
+  assert.match(bulk.memoText, /试算示例.*¥1,520\/席\/月/);
   assert.match(bulk.memoText, /3% 增值税专用发票/);
-  assert.match(bulk.memoText, /TokenBuddy/);
+  assert.match(bulk.memoText, /siuserxiaowei/);
   assert.match(bulk.memoText, /微信支付暂不可用/);
   assert.match(bulk.memoText, /不要|切勿开具“办公用品”/);
 
@@ -218,7 +218,7 @@ test("buildFinanceMemo enforces 20x 5-seat ¥1,520 bulk 3% VAT rule, TokenBuddy 
   assert.match(ding.memoText, /钉钉 OA 审批/);
   assert.match(ding.memoText, /¥7,600/);
   assert.match(ding.memoText, /3% 增值税专用发票/);
-  assert.match(ding.memoText, /TokenBuddy/);
+  assert.match(ding.memoText, /siuserxiaowei/);
 
   const feishu = Core.buildFinanceMemo({
     scenario: "personal-1-4",
@@ -229,8 +229,8 @@ test("buildFinanceMemo enforces 20x 5-seat ¥1,520 bulk 3% VAT rule, TokenBuddy 
     oaPlatform: "feishu",
   });
   assert.match(feishu.memoText, /飞书审批/);
-  assert.match(feishu.memoText, /0 加点当天开/);
-  assert.match(feishu.memoText, /TokenBuddy/);
+  assert.match(feishu.memoText, /国内数电普票票面税率 1%，专票票面税率 3%，含票实付金额另行报价/);
+  assert.match(feishu.memoText, /siuserxiaowei/);
 
   const weaver = Core.buildFinanceMemo({
     scenario: "enterprise-5-plus",
@@ -243,6 +243,26 @@ test("buildFinanceMemo enforces 20x 5-seat ¥1,520 bulk 3% VAT rule, TokenBuddy 
   assert.match(weaver.memoText, /泛微 OA 采购立项/);
   assert.match(weaver.memoText, /3% 专票/);
   assert.match(weaver.memoText, /三流一致/);
+});
+
+test("all invoice types, memo templates and exported checklists use current invoice terms", () => {
+  for (const invoiceType of ["ordinary-vat", "special-vat-3", "unsure-pdf-risk"]) {
+    for (const oaPlatform of ["finance-memo", "dingtalk", "feishu", "weaver"]) {
+      const memo = Core.buildFinanceMemo({ invoiceType, oaPlatform, plan: "20x", seats: 5 });
+      assert.match(memo.memoText, /国内数电普票票面税率 1%，专票票面税率 3%，含票实付金额另行报价（付款前书面确认抬头、类目与开票时间）/);
+      assert.match(memo.memoText, /siuserxiaowei（小伟）/);
+      assert.equal(Boolean(memo.vatBreakdown), invoiceType === "special-vat-3");
+    }
+  }
+  for (const [lang, terms] of [
+    ["zh-CN", "国内数电普票票面税率 1%，专票票面税率 3%，含票实付金额另行报价"],
+    ["zh-TW", "國內數電普票票面稅率 1%，專票票面稅率 3%，含票實付金額另行報價"],
+    ["en", "Domestic China e-invoice (1% general / 3% VAT special invoice; tax-included total quoted separately before payment)"],
+  ]) {
+    const checklist = Core.buildChecklistMarkdown({ lang });
+    assert.ok(checklist.includes(terms));
+    assert.match(checklist, /siuserxiaowei/);
+  }
 });
 
 test("buildFinanceMemo enforces Gemini iOS Turkey direct top-up disclosure boundary", () => {
@@ -299,5 +319,5 @@ test("Overseas card fee calculator & Markdown checklist export for HK/MO/TW", ()
   assert.match(md, /- \[x\] \*\*\[香港港卡\]/);
   assert.match(md, /不要开「办公用品」/);
   assert.match(md, /payforgpt\.com\/qiye-caigou\?utm_source=edge_addon&utm_medium=extension_popup&utm_campaign=sub_reimburse/);
-  assert.match(md, /TokenBuddy/);
+  assert.match(md, /siuserxiaowei/);
 });
