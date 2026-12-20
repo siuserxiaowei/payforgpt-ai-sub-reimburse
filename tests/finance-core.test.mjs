@@ -16,7 +16,7 @@ test("manifest.json adheres to strict MV3 zero-invasive permission policy", () =
   const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
 
   assert.equal(manifest.manifest_version, 3);
-  assert.equal(manifest.version, "1.0.0");
+  assert.equal(manifest.version, "1.0.1");
   assert.equal(manifest.default_locale, "zh_CN");
   assert.equal(manifest.name, "__MSG_extName__");
   assert.equal(manifest.short_name, "__MSG_extShortName__");
@@ -192,6 +192,7 @@ test("buildFinanceMemo labels bulk VAT calculations as examples and includes the
   assert.match(bulk.memoText, /试算示例.*¥1,520\/席\/月/);
   assert.match(bulk.memoText, /3% 增值税专用发票/);
   assert.match(bulk.memoText, /siuserxiaowei/);
+  assert.match(bulk.memoText, /一对一专线手把手指导开通/);
   assert.match(bulk.memoText, /微信支付暂不可用/);
   assert.match(bulk.memoText, /不要|切勿开具“办公用品”/);
 
@@ -243,6 +244,21 @@ test("buildFinanceMemo labels bulk VAT calculations as examples and includes the
   assert.match(weaver.memoText, /泛微 OA 采购立项/);
   assert.match(weaver.memoText, /3% 专票/);
   assert.match(weaver.memoText, /三流一致/);
+
+  // Test Claude plan tiers in reimbursement memo
+  const claudeMemo = Core.buildFinanceMemo({
+    scenario: "enterprise-5-plus",
+    invoiceType: "special-vat-3",
+    plan: "claude-max-5x",
+    seats: 5,
+    months: 1,
+    oaPlatform: "feishu",
+  });
+  assert.equal(claudeMemo.isClaude, true);
+  assert.equal(claudeMemo.isGemini, false);
+  assert.match(claudeMemo.memoText, /Claude Max 5x/);
+  assert.match(claudeMemo.memoText, /payforgpt\.com\/ai\/claude/);
+  assert.match(claudeMemo.memoText, /一对一专线核对交付方式/);
 });
 
 test("all invoice types, memo templates and exported checklists use current invoice terms", () => {

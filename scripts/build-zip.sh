@@ -3,7 +3,8 @@ set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 DIST_DIR="$ROOT_DIR/dist"
-OUT_ZIP="$DIST_DIR/payforgpt-ai-sub-reimburse-v1.0.0.zip"
+VERSION="$(node -p "require('$ROOT_DIR/manifest.json').version")"
+OUT_ZIP="$DIST_DIR/payforgpt-ai-sub-reimburse-v${VERSION}.zip"
 
 mkdir -p "$DIST_DIR"
 rm -f "$OUT_ZIP"

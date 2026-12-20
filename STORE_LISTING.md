@@ -92,7 +92,7 @@ Metadata, descriptions, screenshot templates, and permission justifications for 
 
 > Regenerate screenshots and promotional tiles with `python3 scripts/render-store-assets.py` before publishing to include the 2026-12-19 invoice and contact updates.
 
-> `dist/payforgpt-ai-sub-reimburse-v1.0.0.zip` bundles `_locales/{zh_CN,zh_TW,en}/messages.json` (`name <= 45`, `short_name <= 12`, `description <= 132`) for automatic store title/summary localization on Chrome & Edge.
+> `dist/payforgpt-ai-sub-reimburse-v1.0.1.zip` bundles `_locales/{zh_CN,zh_TW,en}/messages.json` (`name <= 45`, `short_name <= 12`, `description <= 132`) for automatic store title/summary localization on Chrome & Edge.
 
 | Asset | Dimensions | Format | File |
 | --- | --- | --- | --- |

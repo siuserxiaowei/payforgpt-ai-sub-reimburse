@@ -587,10 +587,13 @@
 
     document.getElementById("vat-rule-text").textContent = Core.INVOICE_POLICY[state.lang] + " " + Core.INVOICE_CONTACT[state.lang];
 
-    // Gemini disclosure warning
+    // Gemini / Claude disclosure warning
     var geminiBox = document.getElementById("gemini-warning");
     if (output.isGemini) {
       geminiBox.textContent = Core.GEMINI_DISCLOSURE[state.lang] || Core.GEMINI_DISCLOSURE["zh-CN"];
+      geminiBox.classList.remove("hidden");
+    } else if (output.isClaude) {
+      geminiBox.textContent = Core.CLAUDE_DISCLOSURE[state.lang] || Core.CLAUDE_DISCLOSURE["zh-CN"];
       geminiBox.classList.remove("hidden");
     } else {
       geminiBox.classList.add("hidden");
